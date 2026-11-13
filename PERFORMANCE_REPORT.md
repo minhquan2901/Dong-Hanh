@@ -68,3 +68,30 @@ The five post-change login trials were 504, 222, 240, 375, and 221 ms. Inbox ver
 - Gemini image extraction is an external API call; latency and quota depend on Google's service and are not claimed to meet 1-2 seconds.
 - Local assignment/profile/parent/owner API timings are recorded above; production data-volume and hosted-service timings remain unmeasured.
 - The earlier HTTP benchmark endpoint and test account ran against disposable local storage, not PostgreSQL or Render.
+
+## Request Timing Instrumentation (2026-11-13)
+
+- FastAPI adds `Server-Timing: app;dur=<milliseconds>` to `/api/*` and `/health` responses and exposes the header through the configured CORS policy.
+- The value measures elapsed time inside the ASGI app, including downstream waits such as database/network calls. It is not pure Python CPU time and does not include DNS/TCP/TLS, client-to-server network latency, or Render cold start before the app begins handling the request.
+- Use browser DevTools → Network → response headers to inspect `Server-Timing`; compare it with browser TTFB/total duration from the same request. The difference is an approximate network/proxy/runtime remainder, not a precise network-only measurement.
+- Do not log request query strings, bodies, usernames, tokens, or student data for latency measurement. The timing header contains only an elapsed duration.
+- This instrumentation is a measurement baseline, not evidence that Rust is required. Profile any CPU-heavy endpoint before considering a PyO3 implementation.
+
+## Isolated Local API Benchmark (2026-11-13)
+
+- Measured FastAPI on loopback with Python 3.14.10, a disposable `STUDYSYNC_DATA_DIR`, empty JSON/SQLite stores, one-use benchmark accounts, no Neon URL, and no production data. Each operation had 3 warm-up calls followed by 40 timed calls; schedule/assignment dashboard fixtures contained 5 schedule slots and 30 tasks. Parent dashboard used one linked student with 30 tasks.
+- `wall` is client-observed loopback request duration. `app` is the `Server-Timing` duration inside ASGI. p95 uses nearest-rank over 40 samples. These measurements exclude real Internet, Render cold starts, Neon, Gemini and FCM.
+
+| API flow | Wall p50 | Wall p95 | App p50 | App p95 |
+|---|---:|---:|---:|---:|
+| Login | 31.0 ms | 32.3 ms | 29.5 ms | 30.8 ms |
+| Student dashboard, 30 tasks | 5.6 ms | 6.6 ms | 4.0 ms | 4.6 ms |
+| Schedule read, 5 slots | 5.2 ms | 6.2 ms | 3.5 ms | 4.4 ms |
+| Schedule upsert | 8.8 ms | 10.2 ms | 7.3 ms | 8.4 ms |
+| Assignment create | 11.4 ms | 12.9 ms | 9.9 ms | 11.4 ms |
+| Assignment completion toggle | 12.6 ms | 15.6 ms | 10.9 ms | 13.4 ms |
+| Parent dashboard, 1 linked student/30 tasks | 6.3 ms | 10.0 ms | 4.6 ms | 7.6 ms |
+
+- Browser login/dashboard route still loaded with HTTP 200, zero failed requests and zero console errors in the local React/Vite preview. This is a startup/render smoke check, not a 40-sample browser-flow benchmark.
+- Compared with the older October baseline, these local figures are lower for several overlapping endpoints, but runtime, fixture, sample count and storage conditions were not held constant. Do not attribute the difference to a specific code change or claim production latency improved from this comparison alone.
+- Owner, push delivery, Gemini image import, production PostgreSQL, Render cold start and user-visible browser flows after authentication were not measured in this run. No UI or application behavior was changed for the benchmark.

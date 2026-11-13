@@ -1,0 +1,19 @@
+[package]
+name = "studysync-native-core"
+version.workspace = true
+edition.workspace = true
+build = "build.rs"
+
+[lib]
+name = "studysync_native"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+python = ["dep:pyo3"]
+
+[dependencies]
+pyo3 = { workspace = true, optional = true }
+
+[build-dependencies]
+cc.workspace = true

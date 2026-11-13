@@ -85,7 +85,8 @@ Trong CORS, thêm từng origin dùng thực tế, ví dụ `https://your-projec
 1. Blueprint tại `render.yaml` khai báo static site `studysync-web`; Root Directory `BAITHI/web-client`, Build Command `npm ci && npm run build`, Publish Directory `dist`, và rewrite các route SPA về `index.html`.
 2. Khi tạo mới Blueprint trên Render, nhập `VITE_API_BASE_URL` là URL HTTPS của Web Service `dong-hanh` (không có dấu `/` cuối). Nếu Blueprint đã tồn tại, `sync: false` không tự thêm biến khi sync lại; vào Render Dashboard → Static Site `studysync-web` → Environment, thêm biến này thủ công rồi redeploy.
 3. Sau khi site deploy lần đầu, lấy chính xác URL `*.onrender.com` do Render cấp. Thêm origin đó vào `STUDYSYNC_CORS_ORIGINS` của Web Service `dong-hanh` cùng origin Vercel; lưu và redeploy backend. Giữ `PUBLIC_APP_URL` trỏ về domain frontend chính đã chọn.
-4. Kiểm thử đăng nhập, API, tải lại trực tiếp các route như `/student/materials` và `/student/schedule`, rồi xác nhận filter tài liệu và các chức năng cập nhật vẫn hoạt động. Mỗi push lên nhánh deploy sẽ build lại Render Static Site và Vercel theo cấu hình auto-deploy của từng service.
+4. Nếu tạo Static Site thủ công thay vì dùng Blueprint, vào **Redirects/Rewrites** của service và thêm rule **Rewrite** từ `/*` tới `/index.html`. Blueprint rule trong `render.yaml` không tự được áp dụng cho service được tạo thủ công. Lưu rule để các đường dẫn SPA khi mở trực tiếp hoặc refresh (như `/student/materials`, `/student/schedule`, `/student/tasks`) trả về frontend thay vì 404.
+5. Kiểm thử đăng nhập, API, tải lại trực tiếp các route như `/student/materials` và `/student/schedule`, rồi xác nhận filter tài liệu và các chức năng cập nhật vẫn hoạt động. Mỗi push lên nhánh deploy sẽ build lại Render Static Site và Vercel theo cấu hình auto-deploy của từng service.
 
 #### Đo độ trễ thời khóa biểu
 

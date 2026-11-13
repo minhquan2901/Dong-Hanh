@@ -57,6 +57,18 @@ def test_account_cache_is_invalidated_after_save(tmp_path):
     assert app.load_accounts(account_file)["accounts"][0]["display_name"] == "Tên mới"
 
 
+def test_failed_account_save_preserves_original_and_cleans_temporary_file(tmp_path):
+    account_file = tmp_path / "accounts.json"
+    original_data = {"accounts": [{"username": "existing-user"}]}
+    app.save_accounts(original_data, account_file)
+
+    with pytest.raises(TypeError):
+        app.save_accounts({"accounts": [object()]}, account_file)
+
+    assert json.loads(account_file.read_text(encoding="utf-8")) == original_data
+    assert list(tmp_path.glob(".accounts.json.*.tmp")) == []
+
+
 def test_student_and_parent_accounts_persist_separately(account_server, tmp_path):
     assert post_json(account_server, "/api/register", {
         "username": "student01",

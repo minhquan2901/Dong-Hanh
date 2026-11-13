@@ -9,6 +9,7 @@ import traceback
 from contextlib import asynccontextmanager
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 from fastapi import BackgroundTasks, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
@@ -121,8 +122,22 @@ app.add_middleware(
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "X-Username"],
-    expose_headers=["X-Username-Suggestions"],
+    expose_headers=["X-Username-Suggestions", "Server-Timing"],
 )
+
+
+@app.middleware("http")
+async def add_server_timing(request: Request, call_next):
+    if not request.url.path.startswith("/api/") and request.url.path != "/health":
+        return await call_next(request)
+
+    started_at = perf_counter()
+    response = await call_next(request)
+    elapsed_ms = (perf_counter() - started_at) * 1000
+    response.headers["Server-Timing"] = f"app;dur={elapsed_ms:.2f}"
+    return response
+
+
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 templates = Jinja2Templates(directory=str(ROOT / "templates"))
 

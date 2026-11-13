@@ -97,15 +97,20 @@ def load_accounts(file_path: Path | None = None) -> dict:
 def save_accounts(data: dict, file_path: Path | None = None) -> None:
 	file_path = Path(file_path or ACCOUNTS_FILE).resolve()
 	file_path.parent.mkdir(parents=True, exist_ok=True)
-	with tempfile.NamedTemporaryFile(
-		mode="w", encoding="utf-8", dir=file_path.parent,
-		prefix=f".{file_path.name}.", suffix=".tmp", delete=False,
-	) as file:
-		temporary_path = Path(file.name)
-		json.dump(data, file, ensure_ascii=False, indent=2)
-		file.flush()
-		os.fsync(file.fileno())
-	os.replace(temporary_path, file_path)
+	temporary_path = None
+	try:
+		with tempfile.NamedTemporaryFile(
+			mode="w", encoding="utf-8", dir=file_path.parent,
+			prefix=f".{file_path.name}.", suffix=".tmp", delete=False,
+		) as file:
+			temporary_path = Path(file.name)
+			json.dump(data, file, ensure_ascii=False, indent=2)
+			file.flush()
+			os.fsync(file.fileno())
+		os.replace(temporary_path, file_path)
+	finally:
+		if temporary_path is not None:
+			temporary_path.unlink(missing_ok=True)
 	with ACCOUNT_CACHE_LOCK:
 		ACCOUNT_CACHE.pop(file_path, None)
 

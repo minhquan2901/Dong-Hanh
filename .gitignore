@@ -25,6 +25,11 @@ DongHanh/TaiKhoan/*.json
 DongHanh/TaiKhoan/*.tmp
 DongHanh/TaiKhoan/backups/
 
+# Rust workspace build output
+/target/
+/frontend/dist/
+/frontend/.trunk/
+
 # Office temporary/lock files
 ~$*.docx
 ~WRL*.tmp
