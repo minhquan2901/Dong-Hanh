@@ -3,6 +3,8 @@ import { createRoot } from "react-dom/client";
 import { api, clearApiCache } from "./api";
 import StudyCompanionDemo from "./StudyCompanionDemo";
 import materialCatalog from "./materialCatalog.json";
+import InteractiveBackground from "./InteractiveBackground";
+import AiTutorChat from "./AiTutorChat";
 import "./styles.css";
 
 const USER_KEY = "study_sync_user";
@@ -1782,4 +1784,43 @@ function EmptyState({ title, text }) {
   return <div className="empty-state"><span>✧</span><strong>{title}</strong><p>{text}</p></div>;
 }
 
-createRoot(document.getElementById("root")).render(<React.StrictMode><App /></React.StrictMode>);
+function RootWithEnhancements() {
+  const [session, setSession] = useState(() => ({
+    token: localStorage.getItem(TOKEN_KEY) || "",
+    username: (() => {
+      try {
+        return JSON.parse(localStorage.getItem(USER_KEY) || "null")?.username || "";
+      } catch {
+        return "";
+      }
+    })(),
+  }));
+
+  useEffect(() => {
+    const sync = () => {
+      let username = "";
+      try {
+        username = JSON.parse(localStorage.getItem(USER_KEY) || "null")?.username || "";
+      } catch {
+        username = "";
+      }
+      setSession({ token: localStorage.getItem(TOKEN_KEY) || "", username });
+    };
+    window.addEventListener("storage", sync);
+    window.addEventListener("studysync-session-expired", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("studysync-session-expired", sync);
+    };
+  }, []);
+
+  return (
+    <>
+      <InteractiveBackground />
+      <App />
+      <AiTutorChat token={session.token} username={session.username} />
+    </>
+  );
+}
+
+createRoot(document.getElementById("root")).render(<React.StrictMode><RootWithEnhancements /></React.StrictMode>);

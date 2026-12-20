@@ -1,4 +1,4 @@
-const configuredBase = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "");
+﻿const configuredBase = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, "");
 const API_BASE = configuredBase || (import.meta.env.PROD ? null : "");
 const requestCounts = new Map();
 const API_CACHE_PREFIX = "study_sync_api_cache_v1:";
@@ -81,7 +81,7 @@ function recordRequestTiming(path, method, durationMs, headerMs, status) {
   }
 }
 
-export async function api(path, { token, forceRefresh = false, ...options } = {}) {
+export async function api(path, { token, forceRefresh = false, timeoutMs = 20000, ...options } = {}) {
   if (API_BASE === null) {
     throw new Error("Frontend chưa được cấu hình API. Hãy đặt VITE_API_BASE_URL trỏ đến backend Render rồi deploy lại.");
   }
@@ -101,12 +101,22 @@ export async function api(path, { token, forceRefresh = false, ...options } = {}
 
   let response;
   const startedAt = performance.now();
+  const controller = new AbortController();
+  const timerId = setTimeout(() => controller.abort(), timeoutMs);
+  if (options.signal) {
+    options.signal.addEventListener("abort", () => controller.abort(), { once: true });
+  }
   try {
-    response = await fetch(`${API_BASE}${path}`, { ...options, headers });
+    response = await fetch(`${API_BASE}${path}`, { ...options, headers, signal: controller.signal });
   } catch (error) {
-    recordRequestTiming(path, method, performance.now() - startedAt, performance.now() - startedAt, "network-error");
+    const isTimeout = error?.name === "AbortError";
+    recordRequestTiming(path, method, performance.now() - startedAt, performance.now() - startedAt, isTimeout ? "timeout" : "network-error");
     console.error("Không kết nối được API StudySync:", error);
-    throw new Error("Không kết nối được máy chủ. Vui lòng thử lại sau.");
+    throw new Error(isTimeout
+      ? "Máy chủ phản hồi quá lâu (timeout). Vui lòng thử lại sau."
+      : "Không kết nối được máy chủ. Vui lòng thử lại sau.");
+  } finally {
+    clearTimeout(timerId);
   }
 
   const headersAt = performance.now();
@@ -120,11 +130,19 @@ export async function api(path, { token, forceRefresh = false, ...options } = {}
       ? ` (HTTP ${response.status} tại ${method} ${path})`
       : "";
     if (response.status === 401 && token) {
+      clearApiCache();
       localStorage.removeItem("study_sync_user");
       localStorage.removeItem("study_sync_session_token");
       window.dispatchEvent(new Event("studysync-session-expired"));
     }
-    throw new Error(`${data.detail || data.message || "Yêu cầu thất bại."}${suggestionText}${diagnostic}`);
+    const contentType = response.headers.get("Content-Type") || "unknown";
+    const fallbackMessage = payload === null
+      ? `HTTP ${response.status} — phản hồi không phải JSON (${contentType}).`
+      : "Yêu cầu thất bại.";
+    if (payload === null) {
+      console.error("[StudySync API non-JSON error]", { method, path, status: response.status, contentType });
+    }
+    throw new Error(`${data.detail || data.message || fallbackMessage}${suggestionText}${diagnostic}`);
   }
   if (method === "GET" && CACHEABLE_GET_PATHS.has(endpoint)) {
     writeApiCache(path, data);
@@ -135,3 +153,4 @@ export async function api(path, { token, forceRefresh = false, ...options } = {}
 }
 
 export const apiBaseUrl = API_BASE;
+

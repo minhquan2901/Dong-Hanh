@@ -17,7 +17,7 @@
     .ss-confirm-danger{background:#dc2626;color:#fff}
     .ss-confirm-box input[hidden],.ss-confirm-hint[hidden]{display:none}
     .ss-confirm-hint{margin:0;font-size:.8rem;color:var(--ss-muted,#64748b)}
-    body.dark{--ss-card:#222a2e;--ss-text:#e7eef0;--ss-muted:#a7b6ba;--ss-line:#394448;--ss-input:#171d20}
+    body.dark{--ss-card:#1f2925;--ss-text:#e7f1eb;--ss-muted:#9eb2a7;--ss-line:#35463e;--ss-input:#161e1b}
     @keyframes ss-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}`;
   document.head.appendChild(style);
 
