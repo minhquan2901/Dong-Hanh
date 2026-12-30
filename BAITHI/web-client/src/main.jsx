@@ -363,7 +363,7 @@ function Dashboard({ session, onSignOut, pathname }) {
       {error && <div className="message message-error dashboard-message" role="alert">{error}<button className="text-button" onClick={() => void refresh({ forceRefresh: true })}>Thử lại</button></div>}
       {scheduleCacheError && <div className="message message-error dashboard-message" role="alert">{scheduleCacheError}</div>}
       {success && <div className="message message-success dashboard-message" role="status">{success}<button className="message-close" onClick={() => setSuccess("")} aria-label="Đóng">×</button></div>}
-      <div className="dashboard-slot" aria-busy={loading || undefined}>
+      <div className={`dashboard-slot${!loading && !dashboard ? " is-empty" : ""}`} aria-busy={loading || undefined}>
       {loading && user.role === "student" && scheduleSnapshot.hasCache ? <>
         <CachedSchedulePanel slots={scheduleSnapshot.slots} />
         <LoadingState />
