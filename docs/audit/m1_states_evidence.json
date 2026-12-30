@@ -1,0 +1,844 @@
+{
+  "before": {
+    "measuredAt": "2026-12-30T05:35:05.313Z",
+    "whitespace": [
+      {
+        "route": "/student",
+        "viewport": "mobile",
+        "state": "loading",
+        "file": "docs/audit/screenshots/m1-states/student-mobile-loading.png",
+        "slotHeight": 760,
+        "innerContentHeight": 680,
+        "extraWhitespacePx": 80,
+        "childCount": 1,
+        "hasLoadingText": false,
+        "hasSkeleton": true,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ"
+      },
+      {
+        "route": "/student",
+        "viewport": "mobile",
+        "state": "loaded",
+        "file": "docs/audit/screenshots/m1-states/student-mobile-loaded.png",
+        "slotHeight": 1862,
+        "innerContentHeight": 1862,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ"
+      },
+      {
+        "route": "/student",
+        "viewport": "mobile",
+        "state": "empty",
+        "file": "docs/audit/screenshots/m1-states/student-mobile-empty.png",
+        "slotHeight": 1788,
+        "innerContentHeight": 1788,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Student Empty ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ "
+      },
+      {
+        "route": "/student",
+        "viewport": "mobile",
+        "state": "error",
+        "file": "docs/audit/screenshots/m1-states/student-mobile-error.png",
+        "slotHeight": 760,
+        "innerContentHeight": 0,
+        "extraWhitespacePx": 760,
+        "childCount": 0,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ"
+      },
+      {
+        "route": "/parent",
+        "viewport": "mobile",
+        "state": "loading",
+        "file": "docs/audit/screenshots/m1-states/parent-mobile-loading.png",
+        "slotHeight": 760,
+        "innerContentHeight": 680,
+        "extraWhitespacePx": 80,
+        "childCount": 1,
+        "hasLoadingText": false,
+        "hasSkeleton": true,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo T"
+      },
+      {
+        "route": "/parent",
+        "viewport": "mobile",
+        "state": "loaded",
+        "file": "docs/audit/screenshots/m1-states/parent-mobile-loaded.png",
+        "slotHeight": 1017,
+        "innerContentHeight": 1017,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo T"
+      },
+      {
+        "route": "/parent",
+        "viewport": "mobile",
+        "state": "empty",
+        "file": "docs/audit/screenshots/m1-states/parent-mobile-empty.png",
+        "slotHeight": 1019,
+        "innerContentHeight": 1019,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Parent Empty ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo Tài"
+      },
+      {
+        "route": "/parent",
+        "viewport": "mobile",
+        "state": "error",
+        "file": "docs/audit/screenshots/m1-states/parent-mobile-error.png",
+        "slotHeight": 760,
+        "innerContentHeight": 0,
+        "extraWhitespacePx": 760,
+        "childCount": 0,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo T"
+      },
+      {
+        "route": "/student",
+        "viewport": "desktop",
+        "state": "loading",
+        "file": "docs/audit/screenshots/m1-states/student-desktop-loading.png",
+        "slotHeight": 760,
+        "innerContentHeight": 572,
+        "extraWhitespacePx": 188,
+        "childCount": 1,
+        "hasLoadingText": false,
+        "hasSkeleton": true,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bư"
+      },
+      {
+        "route": "/student",
+        "viewport": "desktop",
+        "state": "loaded",
+        "file": "docs/audit/screenshots/m1-states/student-desktop-loaded.png",
+        "slotHeight": 1595,
+        "innerContentHeight": 1595,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bư"
+      },
+      {
+        "route": "/student",
+        "viewport": "desktop",
+        "state": "empty",
+        "file": "docs/audit/screenshots/m1-states/student-desktop-empty.png",
+        "slotHeight": 1494,
+        "innerContentHeight": 1494,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất KHÔNG GIAN HỌC TẬP Chào Student Empty ✦ Mỗi việc hoàn thành là một bướ"
+      },
+      {
+        "route": "/student",
+        "viewport": "desktop",
+        "state": "error",
+        "file": "docs/audit/screenshots/m1-states/student-desktop-error.png",
+        "slotHeight": 760,
+        "innerContentHeight": 0,
+        "extraWhitespacePx": 760,
+        "childCount": 0,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bư"
+      },
+      {
+        "route": "/parent",
+        "viewport": "desktop",
+        "state": "loading",
+        "file": "docs/audit/screenshots/m1-states/parent-desktop-loading.png",
+        "slotHeight": 760,
+        "innerContentHeight": 572,
+        "extraWhitespacePx": 188,
+        "childCount": 1,
+        "hasLoadingText": false,
+        "hasSkeleton": true,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ "
+      },
+      {
+        "route": "/parent",
+        "viewport": "desktop",
+        "state": "loaded",
+        "file": "docs/audit/screenshots/m1-states/parent-desktop-loaded.png",
+        "slotHeight": 760,
+        "innerContentHeight": 733,
+        "extraWhitespacePx": 27,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ "
+      },
+      {
+        "route": "/parent",
+        "viewport": "desktop",
+        "state": "empty",
+        "file": "docs/audit/screenshots/m1-states/parent-desktop-empty.png",
+        "slotHeight": 760,
+        "innerContentHeight": 695,
+        "extraWhitespacePx": 65,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất GÓC ĐỒNG HÀNH Chào Parent Empty ✦ Cùng theo dõi những bước tiến nhỏ mỗ"
+      },
+      {
+        "route": "/parent",
+        "viewport": "desktop",
+        "state": "error",
+        "file": "docs/audit/screenshots/m1-states/parent-desktop-error.png",
+        "slotHeight": 760,
+        "innerContentHeight": 0,
+        "extraWhitespacePx": 760,
+        "childCount": 0,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ "
+      }
+    ]
+  },
+  "after": {
+    "measuredAt": "2026-12-30T05:38:06.544Z",
+    "whitespace": [
+      {
+        "route": "/student",
+        "viewport": "mobile",
+        "state": "loading",
+        "file": "docs/audit/screenshots/m1-states/student-mobile-loading.png",
+        "slotHeight": 760,
+        "innerContentHeight": 680,
+        "extraWhitespacePx": 80,
+        "childCount": 1,
+        "hasLoadingText": false,
+        "hasSkeleton": true,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ"
+      },
+      {
+        "route": "/student",
+        "viewport": "mobile",
+        "state": "loaded",
+        "file": "docs/audit/screenshots/m1-states/student-mobile-loaded.png",
+        "slotHeight": 1862,
+        "innerContentHeight": 1862,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ"
+      },
+      {
+        "route": "/student",
+        "viewport": "mobile",
+        "state": "empty",
+        "file": "docs/audit/screenshots/m1-states/student-mobile-empty.png",
+        "slotHeight": 1788,
+        "innerContentHeight": 1788,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Student Empty ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ "
+      },
+      {
+        "route": "/student",
+        "viewport": "mobile",
+        "state": "error",
+        "file": "docs/audit/screenshots/m1-states/student-mobile-error.png",
+        "slotHeight": 0,
+        "innerContentHeight": 0,
+        "extraWhitespacePx": 0,
+        "childCount": 0,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ"
+      },
+      {
+        "route": "/parent",
+        "viewport": "mobile",
+        "state": "loading",
+        "file": "docs/audit/screenshots/m1-states/parent-mobile-loading.png",
+        "slotHeight": 760,
+        "innerContentHeight": 680,
+        "extraWhitespacePx": 80,
+        "childCount": 1,
+        "hasLoadingText": false,
+        "hasSkeleton": true,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo T"
+      },
+      {
+        "route": "/parent",
+        "viewport": "mobile",
+        "state": "loaded",
+        "file": "docs/audit/screenshots/m1-states/parent-mobile-loaded.png",
+        "slotHeight": 1017,
+        "innerContentHeight": 1017,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo T"
+      },
+      {
+        "route": "/parent",
+        "viewport": "mobile",
+        "state": "empty",
+        "file": "docs/audit/screenshots/m1-states/parent-mobile-empty.png",
+        "slotHeight": 1019,
+        "innerContentHeight": 1019,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Parent Empty ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo Tài"
+      },
+      {
+        "route": "/parent",
+        "viewport": "mobile",
+        "state": "error",
+        "file": "docs/audit/screenshots/m1-states/parent-mobile-error.png",
+        "slotHeight": 0,
+        "innerContentHeight": 0,
+        "extraWhitespacePx": 0,
+        "childCount": 0,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo T"
+      },
+      {
+        "route": "/student",
+        "viewport": "desktop",
+        "state": "loading",
+        "file": "docs/audit/screenshots/m1-states/student-desktop-loading.png",
+        "slotHeight": 600,
+        "innerContentHeight": 572,
+        "extraWhitespacePx": 28,
+        "childCount": 1,
+        "hasLoadingText": false,
+        "hasSkeleton": true,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bư"
+      },
+      {
+        "route": "/student",
+        "viewport": "desktop",
+        "state": "loaded",
+        "file": "docs/audit/screenshots/m1-states/student-desktop-loaded.png",
+        "slotHeight": 1595,
+        "innerContentHeight": 1595,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bư"
+      },
+      {
+        "route": "/student",
+        "viewport": "desktop",
+        "state": "empty",
+        "file": "docs/audit/screenshots/m1-states/student-desktop-empty.png",
+        "slotHeight": 1494,
+        "innerContentHeight": 1494,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất KHÔNG GIAN HỌC TẬP Chào Student Empty ✦ Mỗi việc hoàn thành là một bướ"
+      },
+      {
+        "route": "/student",
+        "viewport": "desktop",
+        "state": "error",
+        "file": "docs/audit/screenshots/m1-states/student-desktop-error.png",
+        "slotHeight": 0,
+        "innerContentHeight": 0,
+        "extraWhitespacePx": 0,
+        "childCount": 0,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bư"
+      },
+      {
+        "route": "/parent",
+        "viewport": "desktop",
+        "state": "loading",
+        "file": "docs/audit/screenshots/m1-states/parent-desktop-loading.png",
+        "slotHeight": 600,
+        "innerContentHeight": 572,
+        "extraWhitespacePx": 28,
+        "childCount": 1,
+        "hasLoadingText": false,
+        "hasSkeleton": true,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ "
+      },
+      {
+        "route": "/parent",
+        "viewport": "desktop",
+        "state": "loaded",
+        "file": "docs/audit/screenshots/m1-states/parent-desktop-loaded.png",
+        "slotHeight": 733,
+        "innerContentHeight": 733,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ "
+      },
+      {
+        "route": "/parent",
+        "viewport": "desktop",
+        "state": "empty",
+        "file": "docs/audit/screenshots/m1-states/parent-desktop-empty.png",
+        "slotHeight": 695,
+        "innerContentHeight": 695,
+        "extraWhitespacePx": 0,
+        "childCount": 3,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất GÓC ĐỒNG HÀNH Chào Parent Empty ✦ Cùng theo dõi những bước tiến nhỏ mỗ"
+      },
+      {
+        "route": "/parent",
+        "viewport": "desktop",
+        "state": "error",
+        "file": "docs/audit/screenshots/m1-states/parent-desktop-error.png",
+        "slotHeight": 0,
+        "innerContentHeight": 0,
+        "extraWhitespacePx": 0,
+        "childCount": 0,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Học tập nhẹ nhàng hơn mỗi ngày Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ "
+      }
+    ],
+    "cls": {
+      "mobile": {
+        "student": {
+          "samples": [
+            {
+              "fcp": 2620,
+              "lcp": 2620,
+              "cls": 0.012,
+              "tbt": 18,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2608,
+              "lcp": 2608,
+              "cls": 0.012,
+              "tbt": 15,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2636,
+              "lcp": 2636,
+              "cls": 0.012,
+              "tbt": 15,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2644,
+              "lcp": 2644,
+              "cls": 0.012,
+              "tbt": 18,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2652,
+              "lcp": 2652,
+              "cls": 0.012,
+              "tbt": 12,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            }
+          ],
+          "median": {
+            "fcp": 2636,
+            "lcp": 2636,
+            "cls": 0.012,
+            "tbt": 15
+          }
+        },
+        "parent": {
+          "samples": [
+            {
+              "fcp": 2760,
+              "lcp": 2760,
+              "cls": 0.0036,
+              "tbt": 23,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2680,
+              "lcp": 2680,
+              "cls": 0.0036,
+              "tbt": 18,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2652,
+              "lcp": 2652,
+              "cls": 0.0036,
+              "tbt": 33,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2668,
+              "lcp": 2668,
+              "cls": 0.0036,
+              "tbt": 46,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2668,
+              "lcp": 2668,
+              "cls": 0.0036,
+              "tbt": 58,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            }
+          ],
+          "median": {
+            "fcp": 2668,
+            "lcp": 2668,
+            "cls": 0.0036,
+            "tbt": 33
+          }
+        },
+        "owner": {
+          "samples": [
+            {
+              "fcp": 2780,
+              "lcp": 2780,
+              "cls": 0.0229,
+              "tbt": 39,
+              "shiftCount": 5,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2648,
+              "lcp": 2648,
+              "cls": 0.0229,
+              "tbt": 16,
+              "shiftCount": 5,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2656,
+              "lcp": 2656,
+              "cls": 0.0229,
+              "tbt": 6,
+              "shiftCount": 5,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2624,
+              "lcp": 2624,
+              "cls": 0.0229,
+              "tbt": 0,
+              "shiftCount": 5,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 2640,
+              "lcp": 2640,
+              "cls": 0.0229,
+              "tbt": 0,
+              "shiftCount": 5,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            }
+          ],
+          "median": {
+            "fcp": 2648,
+            "lcp": 2648,
+            "cls": 0.0229,
+            "tbt": 6
+          }
+        },
+        "emptyStates": {
+          "student": {
+            "fcp": 2704,
+            "lcp": 2704,
+            "cls": 0.0118,
+            "tbt": 5,
+            "shiftCount": 2,
+            "hasLoadingText": false,
+            "hasSkeleton": false
+          },
+          "parent": {
+            "fcp": 2652,
+            "lcp": 2652,
+            "cls": 0.0022,
+            "tbt": 1,
+            "shiftCount": 3,
+            "hasLoadingText": false,
+            "hasSkeleton": false
+          }
+        },
+        "errorStates": {
+          "student": {
+            "fcp": 2660,
+            "lcp": 2660,
+            "cls": 0.2156,
+            "tbt": 3,
+            "shiftCount": 4,
+            "hasLoadingText": false,
+            "hasSkeleton": false
+          },
+          "parent": {
+            "fcp": 2728,
+            "lcp": 2728,
+            "cls": 0.4981,
+            "tbt": 15,
+            "shiftCount": 5,
+            "hasLoadingText": false,
+            "hasSkeleton": false
+          }
+        }
+      },
+      "desktop": {
+        "student": {
+          "samples": [
+            {
+              "fcp": 120,
+              "lcp": 120,
+              "cls": 0.0008,
+              "tbt": 0,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 116,
+              "lcp": 116,
+              "cls": 0.0011,
+              "tbt": 0,
+              "shiftCount": 1,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 132,
+              "lcp": 132,
+              "cls": 0.0008,
+              "tbt": 0,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 216,
+              "lcp": 216,
+              "cls": 0.0008,
+              "tbt": 0,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 160,
+              "lcp": 160,
+              "cls": 0.0011,
+              "tbt": 0,
+              "shiftCount": 1,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            }
+          ],
+          "median": {
+            "fcp": 132,
+            "lcp": 132,
+            "cls": 0.0008,
+            "tbt": 0
+          }
+        },
+        "parent": {
+          "samples": [
+            {
+              "fcp": 120,
+              "lcp": 120,
+              "cls": 0.003,
+              "tbt": 0,
+              "shiftCount": 1,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 116,
+              "lcp": 116,
+              "cls": 0.003,
+              "tbt": 0,
+              "shiftCount": 1,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 108,
+              "lcp": 108,
+              "cls": 0.003,
+              "tbt": 0,
+              "shiftCount": 1,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 120,
+              "lcp": 120,
+              "cls": 0.0012,
+              "tbt": 0,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 120,
+              "lcp": 120,
+              "cls": 0.0012,
+              "tbt": 0,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            }
+          ],
+          "median": {
+            "fcp": 120,
+            "lcp": 120,
+            "cls": 0.003,
+            "tbt": 0
+          }
+        },
+        "owner": {
+          "samples": [
+            {
+              "fcp": 136,
+              "lcp": 136,
+              "cls": 0.005,
+              "tbt": 0,
+              "shiftCount": 3,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 100,
+              "lcp": 100,
+              "cls": 0.0105,
+              "tbt": 0,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 100,
+              "lcp": 100,
+              "cls": 0.005,
+              "tbt": 0,
+              "shiftCount": 3,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 100,
+              "lcp": 100,
+              "cls": 0.005,
+              "tbt": 0,
+              "shiftCount": 3,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            },
+            {
+              "fcp": 104,
+              "lcp": 104,
+              "cls": 0.0105,
+              "tbt": 0,
+              "shiftCount": 2,
+              "hasLoadingText": false,
+              "hasSkeleton": false
+            }
+          ],
+          "median": {
+            "fcp": 100,
+            "lcp": 100,
+            "cls": 0.005,
+            "tbt": 0
+          }
+        },
+        "emptyStates": {
+          "student": {
+            "fcp": 136,
+            "lcp": 136,
+            "cls": 0.0007,
+            "tbt": 0,
+            "shiftCount": 2,
+            "hasLoadingText": false,
+            "hasSkeleton": false
+          },
+          "parent": {
+            "fcp": 128,
+            "lcp": 128,
+            "cls": 0.0013,
+            "tbt": 0,
+            "shiftCount": 2,
+            "hasLoadingText": false,
+            "hasSkeleton": false
+          }
+        },
+        "errorStates": {
+          "student": {
+            "fcp": 136,
+            "lcp": 136,
+            "cls": 0.316,
+            "tbt": 0,
+            "shiftCount": 3,
+            "hasLoadingText": false,
+            "hasSkeleton": false
+          },
+          "parent": {
+            "fcp": 132,
+            "lcp": 132,
+            "cls": 0.4578,
+            "tbt": 0,
+            "shiftCount": 2,
+            "hasLoadingText": false,
+            "hasSkeleton": false
+          }
+        }
+      }
+    }
+  }
+}

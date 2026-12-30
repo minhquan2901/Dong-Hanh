@@ -161,6 +161,73 @@ Chạy trên backend local `TestClient` + DB tạm sạch với 4 tài khoản g
 - **Chưa làm (chưa duyệt):** Mục 3–5 và Phụ lục.
 - **Lệnh rollback:**
   ```bash
+  git revert d379207
   git revert ef4b135
   git revert 02e4f61
   ```
+
+---
+
+## 7. Đợt Polish Pha 2 (`d379207`) — `sk-shimmer`, 16 ảnh 4 trạng thái & CLS Mobile/Desktop
+
+### 7.1 Thay đổi code (`d379207`)
+- `BAITHI/web-client/src/styles.css`:
+  - Đổi `.dashboard-skeleton-card`, `.dashboard-skeleton-panel` sang nền phẳng `#eef2ef` và `@keyframes sk-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }` (không dùng `background-position`).
+  - Thêm `@media (prefers-reduced-motion: reduce) { .dashboard-skeleton-card, .dashboard-skeleton-panel { animation: none; } }`.
+  - Thêm `.dashboard-slot.is-empty { min-height: 0; }` và `@media (min-width: 681px) { .dashboard-slot { min-height: 600px; } }`.
+- `BAITHI/web-client/src/main.jsx`:
+  - Gắn class `is-empty` lên `.dashboard-slot` khi `!loading && !dashboard` để loại bỏ khoảng trắng thừa `760px` ở trạng thái lỗi (`error`).
+
+### 7.2 Bảng đo khoảng trắng thừa (`slotHeight` vs `innerContentHeight` vs `extraWhitespacePx`) — 16 trường hợp
+Nguồn dữ liệu: `docs/audit/m1_states_evidence.json` (chạy bằng `docs/audit/capture_m1_states.mjs`).
+
+| Route | Viewport | State | Trước: `slot / inner / extra` (px) | Sau: `slot / inner / extra` (px) | Ảnh (`docs/audit/screenshots/m1-states/`) |
+|---|---|---|---:|---:|---|
+| `/student` | `390×844` | `loading` | `760 / 680 / 80` | `760 / 680 / 80` | `student-mobile-loading.png` |
+| `/student` | `390×844` | `loaded` | `1862 / 1862 / 0` | `1862 / 1862 / 0` | `student-mobile-loaded.png` |
+| `/student` | `390×844` | `empty` | `1788 / 1788 / 0` | `1788 / 1788 / 0` | `student-mobile-empty.png` |
+| `/student` | `390×844` | `error` | `760 / 0 / 760` | **`0 / 0 / 0`** | `student-mobile-error.png` |
+| `/parent` | `390×844` | `loading` | `760 / 680 / 80` | `760 / 680 / 80` | `parent-mobile-loading.png` |
+| `/parent` | `390×844` | `loaded` | `1017 / 1017 / 0` | `1017 / 1017 / 0` | `parent-mobile-loaded.png` |
+| `/parent` | `390×844` | `empty` | `1019 / 1019 / 0` | `1019 / 1019 / 0` | `parent-mobile-empty.png` |
+| `/parent` | `390×844` | `error` | `760 / 0 / 760` | **`0 / 0 / 0`** | `parent-mobile-error.png` |
+| `/student` | `1440×900` | `loading` | `760 / 572 / 188` | **`600 / 572 / 28`** | `student-desktop-loading.png` |
+| `/student` | `1440×900` | `loaded` | `1595 / 1595 / 0` | `1595 / 1595 / 0` | `student-desktop-loaded.png` |
+| `/student` | `1440×900` | `empty` | `1494 / 1494 / 0` | `1494 / 1494 / 0` | `student-desktop-empty.png` |
+| `/student` | `1440×900` | `error` | `760 / 0 / 760` | **`0 / 0 / 0`** | `student-desktop-error.png` |
+| `/parent` | `1440×900` | `loading` | `760 / 572 / 188` | **`600 / 572 / 28`** | `parent-desktop-loading.png` |
+| `/parent` | `1440×900` | `loaded` | `760 / 733 / 27` | **`733 / 733 / 0`** | `parent-desktop-loaded.png` |
+| `/parent` | `1440×900` | `empty` | `760 / 695 / 65` | **`695 / 695 / 0`** | `parent-desktop-empty.png` |
+| `/parent` | `1440×900` | `error` | `760 / 0 / 760` | **`0 / 0 / 0`** | `parent-desktop-error.png` |
+
+> Đã kiểm tra bằng mắt thật qua `read_file` trên `student-mobile-error.png`, `parent-desktop-error.png`, `parent-desktop-empty.png`, `student-desktop-loading.png` trước & sau chỉnh: trước khi chỉnh có khoảng trắng trống `760px` rõ rệt dưới banner lỗi; sau khi chỉnh `.dashboard-slot.is-empty { min-height: 0; }`, khoảng trắng trống biến mất hoàn toàn (`0px`).
+
+### 7.3 Kết quả đo CLS (trung vị 5 lần) — Mobile & Desktop
+
+| Cấu hình | Route | CLS trung vị | FCP / LCP (ms) | TBT (ms) | `hasLoadingText / hasSkeleton` |
+|---|---|---:|---:|---:|---|
+| **Mobile** (`390×844`, CPU 4x, Slow 4G) | `/student` (`loaded`) | **`0.0120`** | `2636 / 2636` | `15` | `false / false` |
+| **Mobile** (`390×844`, CPU 4x, Slow 4G) | `/parent` (`loaded`) | **`0.0036`** | `2668 / 2668` | `33` | `false / false` |
+| **Mobile** (`390×844`, CPU 4x, Slow 4G) | `/owner` (`loaded`) | **`0.0229`** | `2648 / 2648` | `6` | `false / false` |
+| **Mobile** | `/student` (`empty`) | `0.0118` | `2704 / 2704` | `5` | `false / false` |
+| **Mobile** | `/parent` (`empty`) | `0.0022` | `2652 / 2652` | `1` | `false / false` |
+| **Mobile** | `/student` (`error` 500) | `0.2156` *(trade-off)* | `2660 / 2660` | `3` | `false / false` |
+| **Mobile** | `/parent` (`error` 500) | `0.4981` *(trade-off)* | `2728 / 2728` | `15` | `false / false` |
+| **Desktop** (`1440×900`, CPU 1x, local) | `/student` (`loaded`) | **`0.0008`** | `132 / 132` | `0` | `false / false` |
+| **Desktop** (`1440×900`, CPU 1x, local) | `/parent` (`loaded`) | **`0.0030`** | `120 / 120` | `0` | `false / false` |
+| **Desktop** (`1440×900`, CPU 1x, local) | `/owner` (`loaded`) | **`0.0050`** | `100 / 100` | `0` | `false / false` |
+| **Desktop** | `/student` (`empty`) | `0.0007` | `136 / 136` | `0` | `false / false` |
+| **Desktop** | `/parent` (`empty`) | `0.0013` | `128 / 128` | `0` | `false / false` |
+| **Desktop** | `/student` (`error` 500) | `0.3160` *(trade-off)* | `136 / 136` | `0` | `false / false` |
+| **Desktop** | `/parent` (`error` 500) | `0.4578` *(trade-off)* | `132 / 132` | `0` | `false / false` |
+
+> **Lưu ý trade-off trạng thái `error`:** Khi API lỗi 500, `.dashboard-slot.is-empty { min-height: 0; }` giúp xóa sạch khoảng trắng thừa `760px` (`760px → 0px`), nhưng việc co khung từ `760px`/`600px` xuống `0px` khi chuyển từ `loading` sang `error` làm footer/`ParentProfiles` dịch lên 1 lần (`CLS 0.2156–0.4981`). Tất cả luồng bình thường (`loaded` và `empty`) trên cả Mobile và Desktop đều đạt CLS rất thấp (`0.0007–0.0229`, xa dưới ngưỡng `0.1`).
+
+### 7.4 Build & Pytest sau polish
+- **`npm run build` (mặc định trong `BAITHI/web-client`):** PASS (`694ms`)
+  - `dist/index.html`: `1.03 kB` raw / `0.54 kB` gzip
+  - `dist/assets/index-DFH4MeCd.css`: `94.58 kB` raw / `19.48 kB` gzip
+  - `dist/assets/index-Dtcf0jz_.js`: `357.61 kB` raw / `102.79 kB` gzip
+- **`python -m pytest -q` (venv tạm `%TEMP%\donghanh-p0-venv`, env cô lập sạch):**
+  - `1 failed, 106 passed, 1 warning in 15.50s`
+  - Test fail duy nhất: `tests/test_notification_service.py::test_login_includes_student_code` (có sẵn từ Pha 0, không thêm lỗi mới).
