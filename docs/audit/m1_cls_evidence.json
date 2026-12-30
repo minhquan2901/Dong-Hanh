@@ -1,0 +1,910 @@
+{
+  "before": {
+    "measuredAt": "2026-12-30T05:00:56.413Z",
+    "conditions": "Edge CDP mobile 390x844 touch, CPU 4x, Slow 4G (150ms RTT, 1.6Mbps down, 750kbps up), cache disabled, local temp DB",
+    "student": {
+      "samples": [
+        {
+          "fcp": 3072,
+          "lcp": 3072,
+          "cls": 0.2226,
+          "tbt": 319,
+          "shiftCount": 1
+        },
+        {
+          "fcp": 2684,
+          "lcp": 2684,
+          "cls": 0.2346,
+          "tbt": 123,
+          "shiftCount": 3
+        },
+        {
+          "fcp": 2628,
+          "lcp": 2628,
+          "cls": 0.2346,
+          "tbt": 101,
+          "shiftCount": 3
+        },
+        {
+          "fcp": 2664,
+          "lcp": 2664,
+          "cls": 0.2346,
+          "tbt": 124,
+          "shiftCount": 3
+        },
+        {
+          "fcp": 2732,
+          "lcp": 2732,
+          "cls": 0.2346,
+          "tbt": 158,
+          "shiftCount": 3
+        }
+      ],
+      "median": {
+        "fcp": 2684,
+        "lcp": 2684,
+        "cls": 0.2346,
+        "tbt": 124
+      },
+      "representativeShifts": [
+        {
+          "startTime": 3640,
+          "value": 0.2226,
+          "sources": [
+            {
+              "tagName": "DIV",
+              "id": null,
+              "className": "legacy-callout",
+              "text": "StudySync trên VercelGiao diện được phục vụ từ Vercel; API v",
+              "previousRect": {
+                "x": 13,
+                "y": 343,
+                "width": 364,
+                "height": 122
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "tagName": "FOOTER",
+              "id": null,
+              "className": "footer",
+              "text": "StudySync · Cùng xây dựng thói quen học tập tốt · Made by Ch",
+              "previousRect": {
+                "x": 0,
+                "y": 770,
+                "width": 390,
+                "height": 74
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "parent": {
+      "samples": [
+        {
+          "fcp": 2740,
+          "lcp": 2740,
+          "cls": 0.7211,
+          "tbt": 122,
+          "shiftCount": 4
+        },
+        {
+          "fcp": 2668,
+          "lcp": 2668,
+          "cls": 0.7211,
+          "tbt": 115,
+          "shiftCount": 4
+        },
+        {
+          "fcp": 2708,
+          "lcp": 2708,
+          "cls": 0.7211,
+          "tbt": 112,
+          "shiftCount": 4
+        },
+        {
+          "fcp": 2700,
+          "lcp": 2700,
+          "cls": 0.7211,
+          "tbt": 87,
+          "shiftCount": 4
+        },
+        {
+          "fcp": 2652,
+          "lcp": 2652,
+          "cls": 0.7211,
+          "tbt": 89,
+          "shiftCount": 4
+        }
+      ],
+      "median": {
+        "fcp": 2700,
+        "lcp": 2700,
+        "cls": 0.7211,
+        "tbt": 112
+      },
+      "representativeShifts": [
+        {
+          "startTime": 2979,
+          "value": 0.0639,
+          "sources": [
+            {
+              "tagName": "DIV",
+              "id": null,
+              "className": "legacy-callout",
+              "text": "StudySync trên VercelGiao diện được phục vụ từ Vercel; API v",
+              "previousRect": {
+                "x": 13,
+                "y": 529,
+                "width": 364,
+                "height": 122
+              },
+              "currentRect": {
+                "x": 13,
+                "y": 739,
+                "width": 364,
+                "height": 105
+              }
+            },
+            {
+              "tagName": "FOOTER",
+              "id": null,
+              "className": "footer",
+              "text": "StudySync · Cùng xây dựng thói quen học tập tốt · Made by Ch",
+              "previousRect": {
+                "x": 0,
+                "y": 770,
+                "width": 390,
+                "height": 74
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 3100,
+          "value": 0.6536,
+          "sources": [
+            {
+              "tagName": "SECTION",
+              "id": null,
+              "className": "panel parent-profiles",
+              "text": "HỒ SƠ GIA ĐÌNHQuản lý học sinh đã liên kếtChọn học sinhNguye",
+              "previousRect": {
+                "x": 0,
+                "y": 286,
+                "width": 390,
+                "height": 462
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+              }
+            },
+            {
+              "tagName": "DIV",
+              "id": null,
+              "className": "legacy-callout",
+              "text": "StudySync trên VercelGiao diện được phục vụ từ Vercel; API v",
+              "previousRect": {
+                "x": 13,
+                "y": 739,
+                "width": 364,
+                "height": 105
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 3398,
+          "value": 0.002,
+          "sources": [
+            {
+              "tagName": "DIV",
+              "id": null,
+              "className": "panel",
+              "text": "THEO DÕI NHẸ NHÀNGViệc cần quan tâmNhiệm vụ còn 1 ngàyNguyen",
+              "previousRect": {
+                "x": 0,
+                "y": 681,
+                "width": 390,
+                "height": 163
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 687,
+                "width": 390,
+                "height": 157
+              }
+            },
+            {
+              "tagName": "SMALL",
+              "id": null,
+              "className": "",
+              "text": "0% hoàn thành · 1 việc đang chờ",
+              "previousRect": {
+                "x": 91,
+                "y": 646,
+                "width": 257,
+                "height": 10
+              },
+              "currentRect": {
+                "x": 91,
+                "y": 650,
+                "width": 257,
+                "height": 12
+              }
+            },
+            {
+              "tagName": "DIV",
+              "id": null,
+              "className": "progress-track",
+              "text": null,
+              "previousRect": {
+                "x": 91,
+                "y": 636,
+                "width": 257,
+                "height": 5
+              },
+              "currentRect": {
+                "x": 91,
+                "y": 640,
+                "width": 257,
+                "height": 5
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 3451,
+          "value": 0.0016,
+          "sources": [
+            {
+              "id": null,
+              "className": null,
+              "text": "",
+              "previousRect": {
+                "x": 35,
+                "y": 125,
+                "width": 320,
+                "height": 37
+              },
+              "currentRect": {
+                "x": 35,
+                "y": 125,
+                "width": 282,
+                "height": 37
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "measuredAt": "2026-12-30T05:02:11.624Z",
+    "conditions": "Edge CDP mobile 390x844 touch, CPU 4x, Slow 4G (150ms RTT, 1.6Mbps down, 750kbps up), cache disabled, local temp DB",
+    "student": {
+      "samples": [
+        {
+          "fcp": 2872,
+          "lcp": 2872,
+          "cls": 0.012,
+          "tbt": 364,
+          "shiftCount": 2
+        },
+        {
+          "fcp": 2652,
+          "lcp": 2652,
+          "cls": 0.012,
+          "tbt": 77,
+          "shiftCount": 2
+        },
+        {
+          "fcp": 2664,
+          "lcp": 2664,
+          "cls": 0.012,
+          "tbt": 58,
+          "shiftCount": 2
+        },
+        {
+          "fcp": 2636,
+          "lcp": 2636,
+          "cls": 0.012,
+          "tbt": 22,
+          "shiftCount": 2
+        },
+        {
+          "fcp": 2632,
+          "lcp": 2632,
+          "cls": 0.012,
+          "tbt": 26,
+          "shiftCount": 2
+        }
+      ],
+      "median": {
+        "fcp": 2652,
+        "lcp": 2652,
+        "cls": 0.012,
+        "tbt": 58
+      },
+      "representativeShifts": [
+        {
+          "startTime": 3496,
+          "value": 0.0015,
+          "sources": [
+            {
+              "id": null,
+              "className": null,
+              "text": "",
+              "previousRect": {
+                "x": 35,
+                "y": 125,
+                "width": 314,
+                "height": 37
+              },
+              "currentRect": {
+                "x": 35,
+                "y": 125,
+                "width": 277,
+                "height": 37
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 3603,
+          "value": 0.0105,
+          "sources": [
+            {
+              "tagName": "A",
+              "id": null,
+              "className": "",
+              "text": "Tài khoản & bảo mật",
+              "previousRect": {
+                "x": 87,
+                "y": 283,
+                "width": 106,
+                "height": 35
+              },
+              "currentRect": {
+                "x": 20,
+                "y": 283,
+                "width": 106,
+                "height": 35
+              }
+            },
+            {
+              "tagName": "A",
+              "id": null,
+              "className": "",
+              "text": "Thông báo",
+              "previousRect": {
+                "x": 20,
+                "y": 283,
+                "width": 64,
+                "height": 35
+              },
+              "currentRect": {
+                "x": 304,
+                "y": 245,
+                "width": 64,
+                "height": 35
+              }
+            },
+            {
+              "tagName": "BUTTON",
+              "id": null,
+              "className": "nav-refresh",
+              "text": "Làm mới",
+              "previousRect": {
+                "x": 196,
+                "y": 283,
+                "width": 56,
+                "height": 35
+              },
+              "currentRect": {
+                "x": 129,
+                "y": 283,
+                "width": 56,
+                "height": 35
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "parent": {
+      "samples": [
+        {
+          "fcp": 2636,
+          "lcp": 2636,
+          "cls": 0.0036,
+          "tbt": 19,
+          "shiftCount": 2
+        },
+        {
+          "fcp": 2692,
+          "lcp": 2692,
+          "cls": 0.0036,
+          "tbt": 21,
+          "shiftCount": 2
+        },
+        {
+          "fcp": 2740,
+          "lcp": 2740,
+          "cls": 0.0036,
+          "tbt": 33,
+          "shiftCount": 2
+        },
+        {
+          "fcp": 2640,
+          "lcp": 2640,
+          "cls": 0.0036,
+          "tbt": 35,
+          "shiftCount": 2
+        },
+        {
+          "fcp": 2692,
+          "lcp": 2692,
+          "cls": 0.0036,
+          "tbt": 51,
+          "shiftCount": 2
+        }
+      ],
+      "median": {
+        "fcp": 2692,
+        "lcp": 2692,
+        "cls": 0.0036,
+        "tbt": 33
+      },
+      "representativeShifts": [
+        {
+          "startTime": 3293,
+          "value": 0.002,
+          "sources": [
+            {
+              "tagName": "DIV",
+              "id": null,
+              "className": "panel",
+              "text": "THEO DÕI NHẸ NHÀNGViệc cần quan tâmNhiệm vụ còn 1 ngàyNguyen",
+              "previousRect": {
+                "x": 0,
+                "y": 681,
+                "width": 390,
+                "height": 163
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 687,
+                "width": 390,
+                "height": 157
+              }
+            },
+            {
+              "tagName": "SMALL",
+              "id": null,
+              "className": "",
+              "text": "0% hoàn thành · 1 việc đang chờ",
+              "previousRect": {
+                "x": 91,
+                "y": 646,
+                "width": 257,
+                "height": 10
+              },
+              "currentRect": {
+                "x": 91,
+                "y": 650,
+                "width": 257,
+                "height": 12
+              }
+            },
+            {
+              "tagName": "DIV",
+              "id": null,
+              "className": "progress-track",
+              "text": null,
+              "previousRect": {
+                "x": 91,
+                "y": 636,
+                "width": 257,
+                "height": 5
+              },
+              "currentRect": {
+                "x": 91,
+                "y": 640,
+                "width": 257,
+                "height": 5
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 3334,
+          "value": 0.0016,
+          "sources": [
+            {
+              "id": null,
+              "className": null,
+              "text": "",
+              "previousRect": {
+                "x": 35,
+                "y": 125,
+                "width": 320,
+                "height": 37
+              },
+              "currentRect": {
+                "x": 35,
+                "y": 125,
+                "width": 282,
+                "height": 37
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "owner": {
+      "samples": [
+        {
+          "fcp": 2664,
+          "lcp": 2664,
+          "cls": 0.0229,
+          "tbt": 16,
+          "shiftCount": 5
+        },
+        {
+          "fcp": 2652,
+          "lcp": 2652,
+          "cls": 0.0229,
+          "tbt": 10,
+          "shiftCount": 5
+        },
+        {
+          "fcp": 2628,
+          "lcp": 2628,
+          "cls": 0.0229,
+          "tbt": 4,
+          "shiftCount": 5
+        },
+        {
+          "fcp": 2608,
+          "lcp": 2608,
+          "cls": 0.0229,
+          "tbt": 5,
+          "shiftCount": 5
+        },
+        {
+          "fcp": 2640,
+          "lcp": 2640,
+          "cls": 0.0229,
+          "tbt": 17,
+          "shiftCount": 5
+        }
+      ],
+      "median": {
+        "fcp": 2640,
+        "lcp": 2640,
+        "cls": 0.0229,
+        "tbt": 10
+      },
+      "representativeShifts": [
+        {
+          "startTime": 2694,
+          "value": 0,
+          "sources": [
+            {
+              "tagName": "BUTTON",
+              "id": null,
+              "className": "nav-refresh",
+              "text": "Đang tải...",
+              "previousRect": {
+                "x": 310,
+                "y": 276,
+                "width": 60,
+                "height": 27
+              },
+              "currentRect": {
+                "x": 304,
+                "y": 276,
+                "width": 66,
+                "height": 27
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 2912,
+          "value": 0.0029,
+          "sources": [
+            {
+              "tagName": "DIV",
+              "id": null,
+              "className": "panel",
+              "text": "SỨC KHỎE HỆ THỐNGKiểm tra dữ liệuBackend lưu trữfileTài khoả",
+              "previousRect": {
+                "x": 0,
+                "y": 725,
+                "width": 390,
+                "height": 119
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 710,
+                "width": 390,
+                "height": 134
+              }
+            },
+            {
+              "tagName": "BUTTON",
+              "id": null,
+              "className": "nav-refresh",
+              "text": "Làm mới",
+              "previousRect": {
+                "x": 304,
+                "y": 276,
+                "width": 66,
+                "height": 27
+              },
+              "currentRect": {
+                "x": 310,
+                "y": 276,
+                "width": 60,
+                "height": 27
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 3317,
+          "value": 0.0153,
+          "sources": [
+            {
+              "tagName": "SECTION",
+              "id": null,
+              "className": "content-grid",
+              "text": "SỬ DỤNGTính năng đã dùngThời khóa biểu1Bài tập1Liên kết phụ ",
+              "previousRect": {
+                "x": 0,
+                "y": 499,
+                "width": 390,
+                "height": 345
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 511,
+                "width": 390,
+                "height": 333
+              }
+            },
+            {
+              "tagName": "SECTION",
+              "id": null,
+              "className": "stats-grid owner-stats",
+              "text": "▤Tài khoản4▤Học sinh2▤Phụ huynh2▤Đã dùng tính năng2▤Thao tác",
+              "previousRect": {
+                "x": 0,
+                "y": 308,
+                "width": 390,
+                "height": 268
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 314,
+                "width": 390,
+                "height": 274
+              }
+            },
+            {
+              "tagName": "NAV",
+              "id": null,
+              "className": "app-nav",
+              "text": "Tổng quanTài khoảnGóp ý (0)Kiểm duyệtLàm mới",
+              "previousRect": {
+                "x": 13,
+                "y": 269,
+                "width": 364,
+                "height": 41
+              },
+              "currentRect": {
+                "x": 13,
+                "y": 273,
+                "width": 364,
+                "height": 43
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 3352,
+          "value": 0.0046,
+          "sources": [
+            {
+              "tagName": "SECTION",
+              "id": null,
+              "className": "content-grid",
+              "text": "SỬ DỤNGTính năng đã dùngThời khóa biểu1Bài tập1Liên kết phụ ",
+              "previousRect": {
+                "x": 0,
+                "y": 511,
+                "width": 390,
+                "height": 333
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 505,
+                "width": 390,
+                "height": 339
+              }
+            },
+            {
+              "tagName": "ARTICLE",
+              "id": null,
+              "className": "stat-card",
+              "text": "▤Thao tác thành công4",
+              "previousRect": {
+                "x": 0,
+                "y": 466,
+                "width": 218,
+                "height": 122
+              },
+              "currentRect": {
+                "x": 0,
+                "y": 462,
+                "width": 218,
+                "height": 120
+              }
+            },
+            {
+              "tagName": "ARTICLE",
+              "id": null,
+              "className": "stat-card",
+              "text": "▤Góp ý chưa đọc0",
+              "previousRect": {
+                "x": 172,
+                "y": 466,
+                "width": 218,
+                "height": 122
+              },
+              "currentRect": {
+                "x": 172,
+                "y": 462,
+                "width": 218,
+                "height": 120
+              }
+            },
+            {
+              "tagName": "BUTTON",
+              "id": null,
+              "className": "button button-quiet",
+              "text": "Đăng xuất owner",
+              "previousRect": {
+                "x": 259,
+                "y": 104,
+                "width": 96,
+                "height": 54
+              },
+              "currentRect": {
+                "x": 254,
+                "y": 104,
+                "width": 101,
+                "height": 54
+              }
+            },
+            {
+              "id": null,
+              "className": null,
+              "text": "2",
+              "previousRect": {
+                "x": 250,
+                "y": 442,
+                "width": 74,
+                "height": 24
+              },
+              "currentRect": {
+                "x": 250,
+                "y": 439,
+                "width": 74,
+                "height": 24
+              }
+            }
+          ]
+        },
+        {
+          "startTime": 3449,
+          "value": 0.0001,
+          "sources": [
+            {
+              "tagName": "H2",
+              "id": null,
+              "className": "",
+              "text": "Kiểm tra dữ liệu",
+              "previousRect": {
+                "x": 29,
+                "y": 820,
+                "width": 135,
+                "height": 22
+              },
+              "currentRect": {
+                "x": 29,
+                "y": 817,
+                "width": 122,
+                "height": 22
+              }
+            },
+            {
+              "id": null,
+              "className": null,
+              "text": "SỨC KHỎE HỆ THỐNG",
+              "previousRect": {
+                "x": 29,
+                "y": 803,
+                "width": 135,
+                "height": 12
+              },
+              "currentRect": {
+                "x": 29,
+                "y": 800,
+                "width": 123,
+                "height": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "emptyStates": {
+      "student": {
+        "cls": 0.0118,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Student Empty ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ Tài liệu PDF Thời khóa biểu Thông báo Tài khoản & bảo mật Làm mới ▤ Tổng nhiệm v"
+      },
+      "parent": {
+        "cls": 0.0022,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Parent Empty ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo Tài khoản & bảo mật Làm mới ♧ Học sinh liên kết 0 ◷ Đang chờ 0 ✓ Đã hoàn thành 0 ↗ "
+      }
+    },
+    "errorStates": {
+      "student": {
+        "cls": 0.0132,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất KHÔNG GIAN HỌC TẬP Chào Nguyen Audit A ✦ Mỗi việc hoàn thành là một bước tiến mới. Tổng quan Nhiệm vụ Tài liệu PDF Thời khóa biểu Thông báo Tài khoản & bảo mật Làm mới Không kết nối"
+      },
+      "parent": {
+        "cls": 0.0016,
+        "hasLoadingText": false,
+        "hasSkeleton": false,
+        "textSample": "S Đồng hành HỌC TẬP CÙNG BẠN Đăng xuất GÓC ĐỒNG HÀNH Chào Tran Phu Huynh ✦ Cùng theo dõi những bước tiến nhỏ mỗi ngày. Tổng quan Thông báo Tài khoản & bảo mật Làm mới Không kết nối được máy chủ. Vui lòng thử lại sau.Thử "
+      }
+    }
+  }
+}
