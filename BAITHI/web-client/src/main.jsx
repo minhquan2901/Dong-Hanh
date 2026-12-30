@@ -363,10 +363,21 @@ function Dashboard({ session, onSignOut, pathname }) {
       {error && <div className="message message-error dashboard-message" role="alert">{error}<button className="text-button" onClick={() => void refresh({ forceRefresh: true })}>Thử lại</button></div>}
       {scheduleCacheError && <div className="message message-error dashboard-message" role="alert">{scheduleCacheError}</div>}
       {success && <div className="message message-success dashboard-message" role="status">{success}<button className="message-close" onClick={() => setSuccess("")} aria-label="Đóng">×</button></div>}
+      <div className="dashboard-slot" aria-busy={loading || undefined}>
       {loading && user.role === "student" && scheduleSnapshot.hasCache ? <>
         <CachedSchedulePanel slots={scheduleSnapshot.slots} />
         <LoadingState />
-      </> : loading ? <LoadingOverlay message="Đang tải dữ liệu học tập..." /> : dashboard && user.role === "parent" ? (
+      </> : loading ? (
+        <div className="dashboard-skeleton" role="status" aria-label="Đang tải dữ liệu học tập">
+          <div className="dashboard-skeleton-grid">
+            <div className="dashboard-skeleton-card" />
+            <div className="dashboard-skeleton-card" />
+            <div className="dashboard-skeleton-card" />
+          </div>
+          <div className="dashboard-skeleton-panel" />
+          <div className="dashboard-skeleton-panel" />
+        </div>
+      ) : dashboard && user.role === "parent" ? (
         <ParentDashboard data={dashboard} user={user} token={token} />
       ) : dashboard ? (
         <StudentDashboard
@@ -377,6 +388,7 @@ function Dashboard({ session, onSignOut, pathname }) {
           onSuccess={setSuccess}
         />
       ) : null}
+      </div>
       {user.role === "parent" && <ParentProfiles user={user} token={token} onChanged={() => setRefreshKey((value) => value + 1)} />}
       <div className="legacy-callout"><div><strong>StudySync trên Vercel</strong><span>Giao diện được phục vụ từ Vercel; API và dữ liệu vẫn an toàn trên Render.</span></div><a className="button button-quiet" href="/account">Quản lý tài khoản</a></div>
     </main>

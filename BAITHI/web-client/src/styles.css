@@ -130,6 +130,12 @@ a { color: inherit; }
 .empty-state p { max-width: 260px; margin: 6px auto 0; font-size: 10px; line-height: 1.5; }
 .inline-error { margin: 0 0 12px; color: #a24f49; font-size: 11px; }
 .dashboard-message { margin-bottom: 14px; }
+.dashboard-slot { min-height: 760px; }
+.dashboard-skeleton { display: grid; gap: 14px; padding: 4px 0; }
+.dashboard-skeleton-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.dashboard-skeleton-card { height: 96px; border-radius: 16px; background: linear-gradient(90deg, #eef2ef 25%, #f6f8f6 50%, #eef2ef 75%); background-size: 200% 100%; animation: sk-shimmer 1.4s ease-in-out infinite; }
+.dashboard-skeleton-panel { height: 220px; border-radius: 18px; background: linear-gradient(90deg, #eef2ef 25%, #f6f8f6 50%, #eef2ef 75%); background-size: 200% 100%; animation: sk-shimmer 1.4s ease-in-out infinite; }
+@keyframes sk-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 .dashboard-message .text-button { display: inline-block; border: 0; color: #8f4842; background: transparent; font-weight: 700; margin-left: 8px; text-decoration: underline; }
 .message-close { position: absolute; top: 4px; right: 5px; font-size: 19px; }
 .loading-card { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 150px; color: #7e8d83; font-size: 12px; }
