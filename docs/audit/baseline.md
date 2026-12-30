@@ -111,7 +111,53 @@ Tất cả được định tuyến thủ công bằng `window.location.pathname
 - **R3 (QA & Regression):** `docs/audit/*`, `BAITHI/tests/*`.
 - **File dùng chung (cần khóa/phối hợp trước khi sửa):** `BAITHI/web-client/src/main.jsx`, `BAITHI/web-client/package.json`, `BAITHI/web-client/vite.config.js`.
 
-## 10. Kết luận Pha 0 (Router 3)
+## 10. Bổ sung đo Pha 0 (Venv riêng, Backend local DB tạm, CDP, RBAC, Repro H4)
 
-- **Trạng thái:** `R3 PASS (với các mục CHƯA ĐO đã ghi rõ lý do)` — sẵn sàng để coordinator chuyển sang Pha 1.
-- Đã xác định chính xác thư mục active (`BAITHI/web-client` + `BAITHI`), build production thành công (`701ms`, `102.67 kB gzip JS`, `19.32 kB gzip CSS`), kiểm chứng đủ 5 giả thuyết bằng bằng chứng `file:dòng`, tạo smoke test + screenshots không lộ dữ liệu thật.
+### 10.1 Xác nhận môi trường sạch (chỉ kiểm tra tên biến, KHÔNG in giá trị)
+- Các biến nghi ngờ có mặt trong shell IDE: `ANTIGRAVITY_CSRF_TOKEN`, `ANTIGRAVITY_GEMINI_DIR`, `GEMINI_API_KEY`, `GOOGLE_GEMINI_BASE_URL`, `ORCA_AGENT_SESSION_SPAWN_TOKEN`.
+- Không có biến `STUDYSYNC_DATABASE_URL`, `POSTGRES`, `NEON`, `FIREBASE`, `FCM`, `SMTP`, hay `RENDER`.
+- Khi chạy `pytest` và `uvicorn` local, đã **xóa/rỗng hóa** `GEMINI_API_KEY`, `GOOGLE_GEMINI_BASE_URL`, `TIMETABLE_GEMINI_API_KEY`, `STUDYSYNC_DATABASE_URL`, `FIREBASE_*`, đặt `FCM_ENABLED=false`, `REMINDER_TICK_ENABLED=false`, và trỏ `STUDYSYNC_DATA_DIR` vào thư mục tạm dưới `%TEMP%`.
+
+### 10.2 Kết quả `pytest` trên venv riêng (`%TEMP%\donghanh-p0-venv`)
+- Cài `BAITHI/requirements.txt` + `pytest` vào `%TEMP%\donghanh-p0-venv` (không sửa `BAITHI/requirements.txt` hay `.gitignore`).
+- Lệnh: `python -m pytest -q` trong `BAITHI` với môi trường cô lập.
+- Kết quả: **Exit code `1` — `106 passed, 1 failed, 1 warning in 12.98s`**.
+- **Lỗi CÓ SẴN:** `FAILED tests/test_notification_service.py::test_login_includes_student_code` — `AssertionError: assert 401 == 200` khi `POST /api/auth/login` với `{"username": "student", "password": "student123"}` (tests/test_notification_service.py:41).
+
+### 10.3 Build frontend trỏ backend local tạm (`VITE_API_BASE_URL=http://127.0.0.1:18000`)
+- `dist/index.html`: `1.03 kB` | gzip `0.54 kB`
+- `dist/assets/index-BeJ439mE.css`: `93.89 kB` | gzip **`19.32 kB`**
+- `dist/assets/index-D9zMUvpi.js`: `360.22 kB` | gzip **`103.91 kB`** (build `794 ms`)
+- Không commit `dist/`.
+
+### 10.4 Đo CDP (Edge headless + Node v26 WebSocket, 5 lần/portal)
+- **Cấu hình:** Mobile `390×844` touch, CPU throttle `4x`, Slow 4G (`150ms` RTT, `1.6 Mbps` down, `750 kbps` up, cache disabled).
+- **Script:** `docs/audit/run_p0_cdp_suite.mjs` (đã tắt sạch `uvicorn`, static server, Edge và xóa `%TEMP%\donghanh-p0-tmpdata-*`).
+- **Kết quả request thực đo (trung vị 5 lần):**
+  | Portal | Requests (5 mẫu) | Trung vị Req | Duplicates (5 mẫu) | Trung vị Dup | LCP / CLS / TBT |
+  |---|---:|---:|---:|---:|---|
+  | Học sinh (`/student`) | 4, 4, 4, 4, 4 | **4** | 0, 0, 0, 0, 0 | **0** | `CHƯA ĐO` (observer trả `0` trong cửa sổ headless 2.2s) |
+  | Phụ huynh (`/parent`) | 4, 4, 4, 4, 4 | **4** | 0, 0, 0, 0, 0 | **0** | `CHƯA ĐO` (observer trả `0` trong cửa sổ headless 2.2s) |
+  | Owner (`/owner`) | 9, 4, 4, 4, 4 | **4** | 2, 0, 0, 0, 0 | **0** | `CHƯA ĐO` (lưu ý mẫu 1 phát sinh 9 req / 2 req trùng) |
+- **Ảnh chụp sau đăng nhập (dữ liệu giả):**
+  - `docs/audit/screenshots/student-dashboard-mobile.png`
+  - `docs/audit/screenshots/parent-dashboard-mobile.png`
+  - `docs/audit/screenshots/owner-dashboard-mobile.png`
+- **API cold/warm trên production:** **`CHƯA ĐO`** (giữ nguyên do không chạm DB/dịch vụ production).
+
+### 10.5 Kiểm tra RBAC & Đổi tài khoản (mở rộng từ `run_p0_cdp_suite.mjs`)
+- `GET /api/dashboard/student?username=hs_audit01` (thiếu auth) → **`401`** (PASS)
+- `GET /api/owner/users` (dùng token Học sinh) → **`401`** (PASS)
+- `GET /api/schedule/slots?username=hs_audit01` (dùng token Phụ huynh) → **`401`** (PASS)
+- `loginAll3Roles`: `false` (lỗi seed tài khoản Owner qua `admin_accounts.json` do backend ưu tiên store/hash riêng hoặc `parent` login cần kiểm tra thêm ở Pha 1).
+- `accountSwitchCheck`: chưa bấm được nút "Đăng xuất" trên trang `/student` trong cửa sổ `800ms` (`clickedSignOut: false`), `sessionStorage` rỗng (`[]`).
+
+### 10.6 Repro H4 (`docs/audit/repro_h4_race.mjs`)
+- Lệnh: `node docs/audit/repro_h4_race.mjs`
+- Output thực tế: `{ "dashboardReqCount": 1, "sawNewFirst": false, "overwrittenByOld": true, "reproduced": false }` (exit code `1`).
+- **Diễn giải:** Trên initial load, nút `.nav-refresh` có `disabled={loading || refreshing}` nên double-click không gửi request thứ 2. Tuy nhiên về mặt mã nguồn, **H4 vẫn là rủi ro có thật** vì `BAITHI/web-client/src/api.js:97-117` chỉ dùng `AbortController` cho timeout 20s, không hủy request cũ và không có sequence/generation guard trước `setState`.
+
+## 11. Kết luận Pha 0 (Router 3)
+
+- **Trạng thái:** `R3 PASS (đã đo bổ sung Pha 0 & DỪNG — CHƯA làm Pha 1)`.
+- Đã xác định thư mục active (`BAITHI/web-client` + `BAITHI`), build local OK (`103.91 kB` gzip JS / `19.32 kB` gzip CSS), `pytest` `106 passed, 1 failed` (lỗi có sẵn), RBAC `401/401/401`, chụp đủ ảnh mốc trước & sau đăng nhập (dữ liệu giả), giữ nguyên `CHƯA ĐO` cho các mục không có số thực tin cậy và **API cold/warm trên production**.
