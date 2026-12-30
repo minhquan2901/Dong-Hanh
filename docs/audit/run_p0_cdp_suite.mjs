@@ -2,7 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { spawn, spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 
 const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, "BAITHI", "web-client", "dist");
@@ -11,7 +11,7 @@ const VENV_PY = path.join(process.env.TEMP, "donghanh-p0-venv", "Scripts", "pyth
 const EDGE_PATH = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const API_PORT = 18000;
 const WEB_PORT = 18080;
-const CDP_PORT = 9224;
+const CDP_PORT = 9225;
 const TMP_DATA = path.join(os.tmpdir(), `donghanh-p0-tmpdata-${Date.now()}`);
 
 fs.mkdirSync(TMP_DATA, { recursive: true });
@@ -34,7 +34,7 @@ const median = (arr) => {
   return s.length % 2 ? s[m] : Number(((s[m - 1] + s[m]) / 2).toFixed(2));
 };
 
-// Build isolated env (no production DB/AI/FCM/SMTP)
+// Isolated clean env: no production DB, AI, FCM, email, Render
 const cleanEnv = {
   ...process.env,
   GEMINI_API_KEY: "",
@@ -46,24 +46,13 @@ const cleanEnv = {
   FIREBASE_VAPID_KEY: "",
   FCM_ENABLED: "false",
   REMINDER_TICK_ENABLED: "false",
+  OWNER_USERNAME: "audit_owner",
+  OWNER_PASSWORD: "AuditOwner123!",
   STUDYSYNC_DATA_DIR: TMP_DATA,
   STUDYSYNC_SESSION_SECRET: "local-audit-p0-ephemeral-secret-not-for-prod-12345",
   STUDYSYNC_CORS_ORIGINS: `http://127.0.0.1:${WEB_PORT}`,
   PUBLIC_APP_URL: `http://127.0.0.1:${WEB_PORT}`,
 };
-
-// Seed fake owner account in temp dir using python hashlib pbkdf2_sha256
-const seedOwner = spawnSync(VENV_PY, ["-c", `
-import base64, hashlib, json, os
-salt = os.urandom(16)
-dk = hashlib.pbkdf2_hmac("sha256", b"AuditOwner123!", salt, 310000)
-b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b"=").decode("ascii")
-pw_hash = f"pbkdf2_sha256:310000:{b64(salt)}:{b64(dk)}"
-path = os.path.join(os.environ["STUDYSYNC_DATA_DIR"], "admin_accounts.json")
-with open(path, "w", encoding="utf-8") as f:
-    json.dump([{"username": "audit_owner", "password_hash": pw_hash, "role": "owner", "is_active": True}], f)
-`], { env: cleanEnv, stdio: "inherit" });
-if (seedOwner.status !== 0) throw new Error("Failed to seed fake owner account");
 
 async function waitForHealth(url, tries = 40) {
   for (let i = 0; i < tries; i++) {
@@ -163,10 +152,14 @@ try {
   const apiBase = `http://127.0.0.1:${API_PORT}`;
   const webBase = `http://127.0.0.1:${WEB_PORT}`;
 
-  // Seed fake Student, Parent, Owner
+  // Seed 4 fake accounts: Student A, Student B, Parent, Owner
   await apiJson(`${apiBase}/api/auth/register`, {
     method: "POST",
     body: JSON.stringify({ username: "hs_audit01", password: "AuditPass123!", role: "student", full_name: "Nguyen Audit A", class_name: "8/1" }),
+  });
+  await apiJson(`${apiBase}/api/auth/register`, {
+    method: "POST",
+    body: JSON.stringify({ username: "hs_audit02", password: "AuditPass123!", role: "student", full_name: "Le Audit B", class_name: "8/2" }),
   });
   await apiJson(`${apiBase}/api/auth/register`, {
     method: "POST",
@@ -176,6 +169,10 @@ try {
   const sLogin = await apiJson(`${apiBase}/api/auth/login`, {
     method: "POST",
     body: JSON.stringify({ username: "hs_audit01", password: "AuditPass123!" }),
+  });
+  const s2Login = await apiJson(`${apiBase}/api/auth/login`, {
+    method: "POST",
+    body: JSON.stringify({ username: "hs_audit02", password: "AuditPass123!" }),
   });
   const pLogin = await apiJson(`${apiBase}/api/auth/login`, {
     method: "POST",
@@ -187,17 +184,16 @@ try {
   });
 
   const sToken = sLogin.data.token;
+  const s2Token = s2Login.data.token;
   const pToken = pLogin.data.token;
   const oToken = oLogin.data.token;
 
-  // Seed schedule & tasks for student
+  // Seed schedule & tasks for Student A
   const slots = [
     { session: "morning", day: "2", period: 1, subject: "Toán", lecturer: "Thầy A" },
     { session: "morning", day: "2", period: 2, subject: "Văn", lecturer: "Cô B" },
     { session: "morning", day: "3", period: 1, subject: "Anh", lecturer: "Cô C" },
     { session: "morning", day: "3", period: 2, subject: "Lý", lecturer: "Thầy D" },
-    { session: "morning", day: "4", period: 1, subject: "Hóa", lecturer: "Cô E" },
-    { session: "afternoon", day: "4", period: 1, subject: "Sử", lecturer: "Thầy F" },
   ].map((s) => ({ ...s, username: "hs_audit01" }));
   await apiJson(`${apiBase}/api/schedule/slots`, {
     method: "POST",
@@ -205,22 +201,32 @@ try {
     body: JSON.stringify({ slots }),
   });
 
-  for (let i = 1; i <= 8; i++) {
-    await apiJson(`${apiBase}/api/assignments`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${sToken}` },
-      body: JSON.stringify({
-        username: "hs_audit01",
-        title: `Bài tập Audit ${i}`,
-        subject: i % 2 === 0 ? "Toán" : "Anh",
-        due_date: `2026-12-${String(20 + (i % 10)).padStart(2, "0")}`,
-        due_time: "20:00",
-        priority: i <= 2 ? "Cao" : "Trung bình",
-      }),
-    });
-  }
+  await apiJson(`${apiBase}/api/assignments`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${sToken}` },
+    body: JSON.stringify({
+      username: "hs_audit01",
+      title: "TASK_ONLY_USER_A",
+      subject: "Toán",
+      due_date: "2026-12-28",
+      due_time: "20:00",
+      priority: "Cao",
+    }),
+  });
+  await apiJson(`${apiBase}/api/assignments`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${s2Token}` },
+    body: JSON.stringify({
+      username: "hs_audit02",
+      title: "TASK_ONLY_USER_B",
+      subject: "Anh",
+      due_date: "2026-12-29",
+      due_time: "20:00",
+      priority: "Trung bình",
+    }),
+  });
 
-  // Link parent -> student
+  // Link parent -> Student A
   const studentId = sLogin.data.user?.student_id;
   if (studentId) {
     await apiJson(`${apiBase}/api/parent/link-student`, {
@@ -243,13 +249,18 @@ try {
 
   // RBAC checks
   const rbac = {
+    loginStudent: sLogin.status,
+    loginStudent2: s2Login.status,
+    loginParent: pLogin.status,
+    loginOwner: oLogin.status,
+    loginAll3Roles: sLogin.ok && pLogin.ok && oLogin.ok,
     unauthDashboardStatus: (await apiJson(`${apiBase}/api/dashboard/student?username=hs_audit01`)).status,
     studentHitsOwnerUsersStatus: (await apiJson(`${apiBase}/api/owner/users`, { headers: { Authorization: `Bearer ${sToken}` } })).status,
     parentHitsStudentScheduleStatus: (await apiJson(`${apiBase}/api/schedule/slots?username=hs_audit01`, { headers: { Authorization: `Bearer ${pToken}` } })).status,
-    loginAll3Roles: sLogin.ok && pLogin.ok && oLogin.ok,
+    studentAHitsStudentBDashboardStatus: (await apiJson(`${apiBase}/api/dashboard/student?username=hs_audit02`, { headers: { Authorization: `Bearer ${sToken}` } })).status,
   };
 
-  // Start Edge with CDP
+  // Start Edge CDP
   const profileDir = path.join(os.tmpdir(), `edge-p0-${Date.now()}`);
   edge = spawn(EDGE_PATH, [
     "--headless=new",
@@ -281,59 +292,110 @@ try {
     uploadThroughput: (750 * 1024) / 8,
   });
 
-  const perfObserverScript = `
-    window.__p0 = { lcp: 0, cls: 0, tbt: 0 };
+  // Observers ALWAYS installed first in isolated try/catch; storage seeded ONLY on webBase origin
+  const perfScript = `
+    window.__p0 = { lcp: 0, fcp: 0, cls: 0, tbt: 0 };
+    try {
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) if (e.name === "first-contentful-paint") window.__p0.fcp = e.startTime;
+      }).observe({ type: "paint", buffered: true });
+    } catch {}
     try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) window.__p0.lcp = e.startTime;
       }).observe({ type: "largest-contentful-paint", buffered: true });
+    } catch {}
+    try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) if (!e.hadRecentInput) window.__p0.cls += e.value;
       }).observe({ type: "layout-shift", buffered: true });
+    } catch {}
+    try {
       new PerformanceObserver((list) => {
         for (const e of list.getEntries()) {
-          if (e.duration > 50) window.__p0.tbt += (e.duration - 50);
+          if (e.duration > 50 && e.startTime >= window.__p0.fcp) window.__p0.tbt += (e.duration - 50);
         }
       }).observe({ type: "longtask", buffered: true });
     } catch {}
   `;
 
-  async function measurePortal(name, urlPath, seedStorageJs, screenshotName) {
+  async function measurePortal(name, urlPath, expectedText, seedJs, screenshotName) {
     const trials = [];
-    let lastReqs = 0;
-    let lastDuplicates = 0;
+    let waterfall = [];
 
     for (let t = 0; t < 5; t++) {
-      const reqUrls = [];
+      const reqMap = new Map();
       cdp.clearListeners("Network.requestWillBeSent");
+      cdp.clearListeners("Network.responseReceived");
+      cdp.clearListeners("Network.loadingFinished");
+      let t0 = null;
+
       cdp.on("Network.requestWillBeSent", (p) => {
-        if (p?.request?.url?.startsWith("http://127.0.0.1:")) reqUrls.push(p.request.url);
+        if (!p?.request?.url) return;
+        if (t0 === null) t0 = p.timestamp;
+        reqMap.set(p.requestId, {
+          url: p.request.url.replace(webBase, "").replace(apiBase, "[api]"),
+          startMs: Math.round((p.timestamp - t0) * 1000),
+          status: 0,
+          durationMs: 0,
+          bytes: 0,
+        });
+      });
+      cdp.on("Network.responseReceived", (p) => {
+        const entry = reqMap.get(p.requestId);
+        if (entry) entry.status = p.response.status;
+      });
+      cdp.on("Network.loadingFinished", (p) => {
+        const entry = reqMap.get(p.requestId);
+        if (entry && t0 !== null) {
+          entry.durationMs = Math.max(0, Math.round((p.timestamp - t0) * 1000) - entry.startMs);
+          entry.bytes = p.encodedDataLength || 0;
+        }
       });
 
       const { identifier } = await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
-        source: `${seedStorageJs}\n${perfObserverScript}`,
+        source: `${perfScript}\n if (location.origin === "${webBase}") { ${seedJs} }`,
       });
+
       await cdp.send("Page.navigate", { url: `${webBase}${urlPath}` });
-      await sleep(2200);
+      // Wait up to 15s for expected dashboard text
+      let rendered = false;
+      for (let i = 0; i < 60; i++) {
+        const check = await cdp.send("Runtime.evaluate", {
+          expression: `document.body ? document.body.innerText : ""`,
+          returnByValue: true,
+        });
+        if (check.result?.value?.includes(expectedText)) {
+          rendered = true;
+          break;
+        }
+        await sleep(250);
+      }
+      await sleep(1200);
+
       const evalRes = await cdp.send("Runtime.evaluate", {
         expression: `window.__p0`,
         returnByValue: true,
       });
-      const metrics = evalRes.result.value || { lcp: 0, cls: 0, tbt: 0 };
-      const uniqueUrls = new Set(reqUrls);
-      lastReqs = reqUrls.length;
-      lastDuplicates = reqUrls.length - uniqueUrls.size;
+      const m = evalRes.result.value || { lcp: 0, fcp: 0, cls: 0, tbt: 0 };
+      const reqList = [...reqMap.values()].filter((r) => !r.url.startsWith("data:"));
+      const urlSet = new Set(reqList.map((r) => r.url));
       trials.push({
-        lcpMs: Math.round(metrics.lcp),
-        cls: Number(metrics.cls.toFixed(4)),
-        tbtMs: Math.round(metrics.tbt),
-        requests: reqUrls.length,
-        duplicates: lastDuplicates,
+        rendered,
+        fcpMs: Math.round(m.fcp),
+        lcpMs: Math.round(m.lcp),
+        cls: Number(m.cls.toFixed(4)),
+        tbtMs: Math.round(m.tbt),
+        requests: reqList.length,
+        duplicates: reqList.length - urlSet.size,
       });
 
-      if (t === 4 && screenshotName) {
-        const shot = await cdp.send("Page.captureScreenshot", { format: "png" });
-        fs.writeFileSync(path.join(SCREENSHOT_DIR, screenshotName), Buffer.from(shot.data, "base64"));
+      if (t === 4) {
+        waterfall = reqList;
+        if (screenshotName) {
+          const shot = await cdp.send("Page.captureScreenshot", { format: "png" });
+          fs.writeFileSync(path.join(SCREENSHOT_DIR, screenshotName), Buffer.from(shot.data, "base64"));
+        }
       }
       await cdp.send("Page.removeScriptToEvaluateOnNewDocument", { identifier });
     }
@@ -342,54 +404,104 @@ try {
       portal: name,
       trials,
       median: {
+        fcpMs: median(trials.map((x) => x.fcpMs)),
         lcpMs: median(trials.map((x) => x.lcpMs)),
         cls: median(trials.map((x) => x.cls)),
         tbtMs: median(trials.map((x) => x.tbtMs)),
         requests: median(trials.map((x) => x.requests)),
         duplicates: median(trials.map((x) => x.duplicates)),
       },
-      lastReqs,
-      lastDuplicates,
+      waterfall,
     };
   }
 
   const studentRes = await measurePortal(
     "student",
     "/student",
+    "Nguyen Audit A",
     `localStorage.clear(); sessionStorage.clear(); localStorage.setItem("study_sync_user", ${JSON.stringify(JSON.stringify(sLogin.data.user))}); localStorage.setItem("study_sync_session_token", ${JSON.stringify(sToken)});`,
     "student-dashboard-mobile.png",
   );
   const parentRes = await measurePortal(
     "parent",
     "/parent",
+    "Tran Phu Huynh",
     `localStorage.clear(); sessionStorage.clear(); localStorage.setItem("study_sync_user", ${JSON.stringify(JSON.stringify(pLogin.data.user))}); localStorage.setItem("study_sync_session_token", ${JSON.stringify(pToken)});`,
     "parent-dashboard-mobile.png",
   );
   const ownerRes = await measurePortal(
     "owner",
     "/owner",
+    "Xin chào audit_owner",
     `localStorage.clear(); sessionStorage.clear(); localStorage.setItem("study_sync_owner_username", "audit_owner"); localStorage.setItem("study_sync_owner_token", ${JSON.stringify(oToken)});`,
     "owner-dashboard-mobile.png",
   );
 
-  // Account switch cache isolation check (Student -> Sign out)
+  // Measure post-login interactions on Owner (tab switch + search) at CPU 4x
+  const ownerInteractions = await cdp.send("Runtime.evaluate", {
+    expression: `(async () => {
+      const waitFrame = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const t0 = performance.now();
+      const usersTab = [...document.querySelectorAll("button")].find(b => b.textContent.includes("Tài khoản"));
+      if (usersTab) usersTab.click();
+      await waitFrame();
+      const tabSwitchMs = Math.round(performance.now() - t0);
+
+      const input = document.querySelector(".user-filter input");
+      let searchMs = -1;
+      if (input) {
+        const t1 = performance.now();
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+        setter.call(input, "hs_audit01");
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        await waitFrame();
+        searchMs = Math.round(performance.now() - t1);
+      }
+      return { tabSwitchMs, searchMs, bodyHasUserA: document.body.innerText.includes("hs_audit01") };
+    })()`,
+    awaitPromise: true,
+    returnByValue: true,
+  });
+
+  // Account switch check: Student A -> Sign out -> Student B
+  await cdp.send("Runtime.evaluate", {
+    expression: `localStorage.clear(); sessionStorage.clear(); localStorage.setItem("study_sync_user", ${JSON.stringify(JSON.stringify(sLogin.data.user))}); localStorage.setItem("study_sync_session_token", ${JSON.stringify(sToken)});`,
+  });
   await cdp.send("Page.navigate", { url: `${webBase}/student` });
-  await sleep(800);
-  const signOutCheck = await cdp.send("Runtime.evaluate", {
+  let sawTaskA = false;
+  for (let i = 0; i < 40; i++) {
+    const check = await cdp.send("Runtime.evaluate", { expression: `document.body ? document.body.innerText : ""`, returnByValue: true });
+    if (check.result?.value?.includes("TASK_ONLY_USER_A")) { sawTaskA = true; break; }
+    await sleep(200);
+  }
+  const afterSignOut = await cdp.send("Runtime.evaluate", {
     expression: `(() => {
-      localStorage.setItem("study_sync_user", ${JSON.stringify(JSON.stringify(sLogin.data.user))});
-      localStorage.setItem("study_sync_session_token", ${JSON.stringify(sToken)});
       const btn = [...document.querySelectorAll("button")].find(b => b.textContent.includes("Đăng xuất"));
       if (btn) btn.click();
       return {
         clickedSignOut: Boolean(btn),
-        remainingUserKey: localStorage.getItem("study_sync_user"),
-        remainingTokenKey: localStorage.getItem("study_sync_session_token"),
+        remainingLocalKeys: Object.keys(localStorage),
         remainingSessionKeys: Object.keys(sessionStorage),
       };
     })()`,
     returnByValue: true,
   });
+  await sleep(300);
+  await cdp.send("Runtime.evaluate", {
+    expression: `localStorage.setItem("study_sync_user", ${JSON.stringify(JSON.stringify(s2Login.data.user))}); localStorage.setItem("study_sync_session_token", ${JSON.stringify(s2Token)});`,
+  });
+  await cdp.send("Page.navigate", { url: `${webBase}/student` });
+  let sawTaskB = false;
+  let leakedTaskA = false;
+  for (let i = 0; i < 40; i++) {
+    const check = await cdp.send("Runtime.evaluate", { expression: `document.body ? document.body.innerText : ""`, returnByValue: true });
+    if (check.result?.value?.includes("TASK_ONLY_USER_B")) {
+      sawTaskB = true;
+      leakedTaskA = check.result.value.includes("TASK_ONLY_USER_A");
+      break;
+    }
+    await sleep(200);
+  }
 
   cdp.close();
   console.log(JSON.stringify({
@@ -401,7 +513,13 @@ try {
     },
     rbac,
     portals: [studentRes, parentRes, ownerRes],
-    accountSwitchCheck: signOutCheck.result.value,
+    ownerInteractions: ownerInteractions.result.value,
+    accountSwitchAB: {
+      sawTaskA,
+      ...afterSignOut.result.value,
+      sawTaskB,
+      leakedTaskA,
+    },
   }, null, 2));
 } finally {
   if (edge) edge.kill();

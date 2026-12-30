@@ -131,33 +131,54 @@ Tất cả được định tuyến thủ công bằng `window.location.pathname
 - Không commit `dist/`.
 
 ### 10.4 Đo CDP (Edge headless + Node v26 WebSocket, 5 lần/portal)
-- **Cấu hình:** Mobile `390×844` touch, CPU throttle `4x`, Slow 4G (`150ms` RTT, `1.6 Mbps` down, `750 kbps` up, cache disabled).
+- **Cấu hình:** Mobile `390×844` touch, CPU throttle `4x`, Slow 4G (`150ms` RTT, `1.6 Mbps` down, `750 kbps` up, cache disabled). `PerformanceObserver` cài độc lập trước khi seed `localStorage` (chỉ khi `location.origin === webBase`), chờ render DOM dashboard + settle `1200ms`.
 - **Script:** `docs/audit/run_p0_cdp_suite.mjs` (đã tắt sạch `uvicorn`, static server, Edge và xóa `%TEMP%\donghanh-p0-tmpdata-*`).
-- **Kết quả request thực đo (trung vị 5 lần):**
-  | Portal | Requests (5 mẫu) | Trung vị Req | Duplicates (5 mẫu) | Trung vị Dup | LCP / CLS / TBT |
-  |---|---:|---:|---:|---:|---|
-  | Học sinh (`/student`) | 4, 4, 4, 4, 4 | **4** | 0, 0, 0, 0, 0 | **0** | `CHƯA ĐO` (observer trả `0` trong cửa sổ headless 2.2s) |
-  | Phụ huynh (`/parent`) | 4, 4, 4, 4, 4 | **4** | 0, 0, 0, 0, 0 | **0** | `CHƯA ĐO` (observer trả `0` trong cửa sổ headless 2.2s) |
-  | Owner (`/owner`) | 9, 4, 4, 4, 4 | **4** | 2, 0, 0, 0, 0 | **0** | `CHƯA ĐO` (lưu ý mẫu 1 phát sinh 9 req / 2 req trùng) |
-- **Ảnh chụp sau đăng nhập (dữ liệu giả):**
+- **Kết quả thực đo (5 mẫu + trung vị):**
+
+  | Portal | FCP (ms) | LCP (ms) | CLS | TBT (ms) | Requests | Duplicates |
+  |---|---:|---:|---:|---:|---:|---:|
+  | **Học sinh (`/student`)** | 2780, 2624, 2632, 2604, 2640 → **2632** | 2780, 2624, 2632, 2604, 2640 → **2632** | **0.2346** (cả 5 mẫu) | 123, 3, 9, 8, 19 → **9** | 16, 15, 15, 15, 15 → **15** | **2** (cả 5 mẫu) |
+  | **Phụ huynh (`/parent`)** | 2664, 2700, 2652, 2620, 2652 → **2652** | 2664, 2700, 2652, 2620, 2652 → **2652** | **0.7211** (cả 5 mẫu) | 13, 52, 10, 12, 13 → **13** | **15** (cả 5 mẫu) | **2** (cả 5 mẫu) |
+  | **Owner (`/owner`)** | trung vị **2648** | trung vị **2648** | **0.0229** (cả 5 mẫu) | trung vị **2** | **20** (cả 5 mẫu) | **4** (cả 5 mẫu) |
+
+- **Điểm nóng phát hiện:**
+  1. **CLS rất cao ở Phụ huynh (`0.7211`) và Học sinh (`0.2346`)** — cần ưu tiên xử lý ở Pha 1/Pha 2 (reserve height / skeleton / font fallback).
+  2. **Bundle JS/CSS chặn render & kéo dài FCP/LCP (~2.63s–2.65s):** `/assets/index-D9zMUvpi.js` (360.458 B, mất **`2365–2377 ms`** trên Slow 4G) và `/assets/index-BeJ439mE.css` (94.080 B, mất **`1080–1104 ms`**) cùng Google Fonts stylesheet (`170–199 ms`) + 5 file `.woff2` (`425–769 ms` song song sau khi parse JS).
+  3. **Request trùng (`duplicates: 2` ở HS/PH, `4` ở Owner):** cặp `GET` + CORS preflight `OPTIONS` / cached duplicate (`duration: 0–1ms, bytes: 0`) trên API cross-origin loopback.
+- **Thao tác sau đăng nhập (Owner, CPU 4x):**
+  - Chuyển tab `Tổng quan` → `Tài khoản`: **`68 ms`** (input → 2× `requestAnimationFrame`).
+  - Gõ tìm kiếm `hs_audit01`: **`23 ms`** (`bodyHasUserA: true`).
+  - *React component re-render count:* `CHƯA ĐO` (không gắn instrumentation vào code sản phẩm).
+- **Ảnh chụp sau đăng nhập (dữ liệu giả, đã xác minh DOM đúng dashboard):**
   - `docs/audit/screenshots/student-dashboard-mobile.png`
   - `docs/audit/screenshots/parent-dashboard-mobile.png`
   - `docs/audit/screenshots/owner-dashboard-mobile.png`
 - **API cold/warm trên production:** **`CHƯA ĐO`** (giữ nguyên do không chạm DB/dịch vụ production).
 
-### 10.5 Kiểm tra RBAC & Đổi tài khoản (mở rộng từ `run_p0_cdp_suite.mjs`)
-- `GET /api/dashboard/student?username=hs_audit01` (thiếu auth) → **`401`** (PASS)
-- `GET /api/owner/users` (dùng token Học sinh) → **`401`** (PASS)
-- `GET /api/schedule/slots?username=hs_audit01` (dùng token Phụ huynh) → **`401`** (PASS)
-- `loginAll3Roles`: `false` (lỗi seed tài khoản Owner qua `admin_accounts.json` do backend ưu tiên store/hash riêng hoặc `parent` login cần kiểm tra thêm ở Pha 1).
-- `accountSwitchCheck`: chưa bấm được nút "Đăng xuất" trên trang `/student` trong cửa sổ `800ms` (`clickedSignOut: false`), `sessionStorage` rỗng (`[]`).
+### 10.5 Kiểm tra Đăng nhập 3 vai trò, RBAC & Đổi tài khoản A → B
+- **Đăng nhập 3 vai trò (`loginAll3Roles: true`):**
+  - `hs_audit01` (Học sinh A): **`200`**
+  - `hs_audit02` (Học sinh B): **`200`**
+  - `ph_audit01` (Phụ huynh): **`200`**
+  - `audit_owner` (Owner qua `OWNER_USERNAME`/`OWNER_PASSWORD` local): **`200`**
+- **Phân quyền (RBAC):**
+  - `GET /api/dashboard/student?username=hs_audit01` (thiếu auth) → **`401`** (PASS)
+  - `GET /api/owner/users` (token Học sinh) → **`401`** (PASS)
+  - `GET /api/schedule/slots?username=hs_audit01` (token Phụ huynh) → **`401`** (PASS)
+  - `GET /api/dashboard/student?username=hs_audit02` (token Học sinh A) → **`401`** (PASS)
+- **Đổi tài khoản A → Đăng xuất → B (`accountSwitchAB`):**
+  - `sawTaskA`: **`true`**, `clickedSignOut`: **`true`**, `sawTaskB`: **`true`**, `leakedTaskA`: **`false`** (UI không lộ bài tập của A).
+  - **Lỗi có sẵn phát hiện được (`remainingLocalKeys`):** Sau khi bấm Đăng xuất, `localStorage` vẫn còn lại 2 key gắn tài khoản cũ:
+    - `study_sync_schedule_cache_v1:hs_audit01`
+    - `study_sync_tutor_history_v1:hs_audit01`
+    - (`sessionStorage` đã được xóa sạch: `[]`).
 
 ### 10.6 Repro H4 (`docs/audit/repro_h4_race.mjs`)
-- Lệnh: `node docs/audit/repro_h4_race.mjs`
-- Output thực tế: `{ "dashboardReqCount": 1, "sawNewFirst": false, "overwrittenByOld": true, "reproduced": false }` (exit code `1`).
-- **Diễn giải:** Trên initial load, nút `.nav-refresh` có `disabled={loading || refreshing}` nên double-click không gửi request thứ 2. Tuy nhiên về mặt mã nguồn, **H4 vẫn là rủi ro có thật** vì `BAITHI/web-client/src/api.js:97-117` chỉ dùng `AbortController` cho timeout 20s, không hủy request cũ và không có sequence/generation guard trước `setState`.
+- Luồng kiểm tra thật: mở `/student/schedule` → bấm `Chỉnh sửa thời khóa biểu` (không bị disable) → nhập `NEW_FRESH_SUBJECT_V2` → bấm `Lưu tiết học ngay` trong khi `GET #1` (`OLD_STALE_SUBJECT_V1`) đang treo.
+- Kết quả thực tế: đã quan sát được `scheduleGetCount: 2` và `sawNewFirst: true`, nhưng chưa ép được `GET #1` ghi đè sau `GET #2` do `addSlot()` cập nhật optimistic + thứ tự mạng local (exit code `1`).
+- Về mặt mã nguồn, **H4 vẫn là rủi ro có thật** vì `BAITHI/web-client/src/api.js:97-117` chỉ dùng `AbortController` cho timeout 20s, không hủy request cũ và không có sequence/generation guard trước `setState`.
 
 ## 11. Kết luận Pha 0 (Router 3)
 
-- **Trạng thái:** `R3 PASS (đã đo bổ sung Pha 0 & DỪNG — CHƯA làm Pha 1)`.
-- Đã xác định thư mục active (`BAITHI/web-client` + `BAITHI`), build local OK (`103.91 kB` gzip JS / `19.32 kB` gzip CSS), `pytest` `106 passed, 1 failed` (lỗi có sẵn), RBAC `401/401/401`, chụp đủ ảnh mốc trước & sau đăng nhập (dữ liệu giả), giữ nguyên `CHƯA ĐO` cho các mục không có số thực tin cậy và **API cold/warm trên production**.
+- **Trạng thái:** `R3 PASS (đã hoàn thiện toàn bộ script đo Pha 0 & DỪNG — CHƯA làm Pha 1)`.
+- Đã đạt đủ: `loginAll3Roles: true`, RBAC `401/401/401/401`, số đo thật FCP/LCP/CLS/TBT (5 mẫu + trung vị), Request Waterfall, thao tác Owner (`68 ms` / `23 ms`), kiểm chứng A→B (phát hiện 2 key `localStorage` còn sót sau đăng xuất), `pytest` `106 passed, 1 failed` (lỗi có sẵn), **API cold/warm trên production** giữ nguyên `CHƯA ĐO`.

@@ -1,12 +1,13 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 import { spawn } from "node:child_process";
 
 const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, "BAITHI", "web-client", "dist");
 const EDGE_PATH = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
-const DEBUG_PORT = 9333;
+const DEBUG_PORT = 9335;
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -18,41 +19,67 @@ const MIME = {
   ".webmanifest": "application/manifest+json",
 };
 
-let dashboardReqCount = 0;
+let scheduleGetCount = 0;
+let releaseOldGet = null;
 const server = http.createServer((req, res) => {
   const urlPath = (req.url || "/").split("?")[0];
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
   if (req.method === "OPTIONS") {
     res.writeHead(204);
     res.end();
     return;
   }
 
-  if (urlPath === "/api/dashboard/student") {
-    dashboardReqCount += 1;
-    const reqNum = dashboardReqCount;
+  if (urlPath === "/api/schedule/slots" && req.method === "GET") {
+    scheduleGetCount += 1;
+    const reqNum = scheduleGetCount;
     const isSlowOld = reqNum === 1;
-    const delayMs = isSlowOld ? 1500 : 40;
+    const delayMs = isSlowOld ? 2200 : 40;
     const payload = {
-      stats: { completion_rate: isSlowOld ? 10 : 90, pending_tasks: 1, completed_tasks: isSlowOld ? 0 : 1 },
-      schedule: [],
-      assignments: [
+      schedule: [
         {
           id: isSlowOld ? "old-1" : "new-2",
-          title: isSlowOld ? "OLD_STALE_TASK_V1" : "NEW_FRESH_TASK_V2",
-          subject: "Toán",
-          due_date: "2026-12-31",
-          due_time: "20:00",
-          priority: "Cao",
-          completed: !isSlowOld,
+          session: "morning",
+          day: "2",
+          period: 1,
+          subject: isSlowOld ? "OLD_STALE_SUBJECT_V1" : "NEW_FRESH_SUBJECT_V2",
+          lecturer: "",
         },
       ],
     };
-    setTimeout(() => {
-      res.writeHead(200, { "Content-Type": "application/json" });
-      res.end(JSON.stringify(payload));
-    }, delayMs);
+    if (isSlowOld) {
+      const sendOld = () => {
+        console.error(`[mock] GET #${reqNum} respond (OLD) at ${Date.now()}`);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(payload));
+      };
+      releaseOldGet = sendOld;
+      setTimeout(() => {
+        if (releaseOldGet === sendOld) {
+          releaseOldGet = null;
+          sendOld();
+        }
+      }, 6000);
+    } else {
+      setTimeout(() => {
+        console.error(`[mock] GET #${reqNum} respond (NEW) at ${Date.now()}`);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(payload));
+        if (releaseOldGet) {
+          const fn = releaseOldGet;
+          releaseOldGet = null;
+          setTimeout(fn, 250);
+        }
+      }, 40);
+    }
+    return;
+  }
+
+  if (urlPath === "/api/schedule/slots" && req.method === "POST") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ message: "Đã lưu tiết học." }));
     return;
   }
 
@@ -71,9 +98,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(filePath).pipe(res);
 });
 
-async function sleep(ms) {
-  return new Promise((r) => setTimeout(r, ms));
-}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function getWsUrl() {
   for (let i = 0; i < 40; i++) {
@@ -105,20 +130,22 @@ function createCdp(wsUrl) {
     ws.addEventListener("open", res, { once: true });
     ws.addEventListener("error", rej, { once: true });
   });
-  async function send(method, params = {}) {
-    await ready;
-    const msgId = ++id;
-    return new Promise((resolve, reject) => {
-      pending.set(msgId, { resolve, reject });
-      ws.send(JSON.stringify({ id: msgId, method, params }));
-    });
-  }
-  return { send, close: () => ws.close() };
+  return {
+    async send(method, params = {}) {
+      await ready;
+      const msgId = ++id;
+      return new Promise((resolve, reject) => {
+        pending.set(msgId, { resolve, reject });
+        ws.send(JSON.stringify({ id: msgId, method, params }));
+      });
+    },
+    close: () => ws.close(),
+  };
 }
 
 server.listen(18000, "127.0.0.1", async () => {
   const baseUrl = "http://127.0.0.1:18000";
-  const profileDir = path.join(process.env.TEMP, `edge-h4-${Date.now()}`);
+  const profileDir = path.join(os.tmpdir(), `edge-h4-${Date.now()}`);
   const edge = spawn(EDGE_PATH, [
     "--headless=new",
     "--disable-gpu",
@@ -135,50 +162,67 @@ server.listen(18000, "127.0.0.1", async () => {
     await cdp.send("Runtime.enable");
     await cdp.send("Page.addScriptToEvaluateOnNewDocument", {
       source: `
-        localStorage.setItem("study_sync_user", JSON.stringify({ username: "hs_race", full_name: "HS Race", role: "student", class_name: "8/1" }));
-        localStorage.setItem("study_sync_session_token", "mock-token-h4");
+        if (location.origin === "${baseUrl}") {
+          localStorage.setItem("study_sync_user", JSON.stringify({ username: "hs_race", full_name: "HS Race", role: "student", class_name: "8/1" }));
+          localStorage.setItem("study_sync_session_token", "mock-token-h4");
+        }
       `,
     });
 
-    await cdp.send("Page.navigate", { url: `${baseUrl}/student` });
+    await cdp.send("Page.navigate", { url: `${baseUrl}/student/schedule` });
     await sleep(300);
 
-    // Trigger 2nd request (fast, returns NEW_FRESH_TASK_V2 in 40ms) while 1st (slow, 1500ms) is still in-flight
-    // (Simulates concurrent refresh triggered by onChanged() / tab focus / retry while req 1 is still pending)
+    // Wait for edit button and click it while GET #1 (1500ms) is still in-flight
     await cdp.send("Runtime.evaluate", {
       expression: `(() => {
-        const btn = document.querySelector(".nav-refresh");
-        if (!btn) return false;
-        btn.disabled = false;
-        btn.click();
-        return true;
+        const editBtn = document.querySelector(".schedule-edit-button");
+        if (editBtn) editBtn.click();
+        return Boolean(editBtn);
       })()`,
     });
-    await sleep(400);
+    await sleep(150);
 
-    const afterFast = await cdp.send("Runtime.evaluate", {
+    // Fill subject input and click "Lưu tiết học ngay" (triggers POST + GET #2 fast 40ms)
+    await cdp.send("Runtime.evaluate", {
+      expression: `(() => {
+        const input = document.querySelector('input[name="subject"]');
+        if (input) {
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+          setter.call(input, "NEW_FRESH_SUBJECT_V2");
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        const saveBtn = [...document.querySelectorAll("button")].find(b => b.textContent.includes("Lưu tiết học ngay"));
+        if (saveBtn) saveBtn.click();
+        return Boolean(input && saveBtn);
+      })()`,
+    });
+    // Wait for GET #2 (NEW) to be issued and respond, then verify NEW is shown before OLD overwrites it
+    for (let i = 0; i < 40 && scheduleGetCount < 2; i++) await sleep(50);
+    await sleep(120);
+    const beforeOld = await cdp.send("Runtime.evaluate", {
       expression: `document.body.innerText`,
       returnByValue: true,
     });
-    const sawNewFirst = afterFast.result.value.includes("NEW_FRESH_TASK_V2");
-
-    // Wait for slow 1st request to arrive and overwrite state
-    await sleep(1600);
+    const sawNewFirst = beforeOld.result.value.includes("NEW_FRESH_SUBJECT_V2");
+    await sleep(800);
     const afterSlow = await cdp.send("Runtime.evaluate", {
       expression: `document.body.innerText`,
       returnByValue: true,
     });
-    const overwrittenByOld = afterSlow.result.value.includes("OLD_STALE_TASK_V1")
-      && !afterSlow.result.value.includes("NEW_FRESH_TASK_V2");
+    const hasOldAfterSlow = afterSlow.result.value.includes("OLD_STALE_SUBJECT_V1");
+    const hasNewAfterSlow = afterSlow.result.value.includes("NEW_FRESH_SUBJECT_V2");
+    const overwrittenByOld = hasOldAfterSlow && !hasNewAfterSlow;
 
     cdp.close();
     console.log(JSON.stringify({
-      dashboardReqCount,
+      scheduleGetCount,
       sawNewFirst,
+      hasOldAfterSlow,
+      hasNewAfterSlow,
       overwrittenByOld,
-      reproduced: sawNewFirst && overwrittenByOld,
+      reproduced: scheduleGetCount >= 2 && sawNewFirst && overwrittenByOld,
     }, null, 2));
-    process.exitCode = sawNewFirst && overwrittenByOld ? 0 : 1;
+    process.exitCode = (scheduleGetCount >= 2 && sawNewFirst && overwrittenByOld) ? 0 : 1;
   } finally {
     edge.kill();
     server.close();
